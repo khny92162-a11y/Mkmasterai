@@ -2,201 +2,822 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>שידורים חיים ישראל</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1a1a2e">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>שידורים חיים ישראליים</title>
+  <style>
+    :root{
+      --bg:#0a0a0a;--bg2:#141414;--bg3:#1e1e1e;--card:#1a1a1a;
+      --accent:#e63946;--accent2:#ff4d5a;--gold:#f4a261;
+      --txt:#fff;--txt2:#e8e8e8;--muted:#b0b0b0;--border:#333;
+      --ok:#2ecc71;--warn:#f39c12;--err:#e74c3c;
+      --rad:12px;--rad2:8px;--tr:.2s;--sh:0 8px 32px #0008;
+      --max:1200px;--side:320px;
+      --tab-bg:var(--bg3);--tab-txt:var(--txt2);--tab-active-bg:var(--accent);--tab-active-txt:#fff;
+      --btn-sec-bg:var(--bg3);--btn-sec-txt:var(--txt);--btn-sec-border:var(--border);
+      --input-bg:var(--bg3);--input-border:var(--border);--input-focus:var(--accent)
+    }
+    @media(prefers-color-scheme:light){
+      :root:not(.dark){
+        --bg:#f8f9fa;--bg2:#fff;--bg3:#f1f3f5;--card:#fff;
+        --accent:#c92a2a;--accent2:#e03131;--gold:#e67700;
+        --txt:#1a1a2e;--txt2:#343a40;--muted:#6c757d;--border:#dee2e6;--sh:0 8px 32px #0002;
+        --tab-bg:var(--bg3);--tab-txt:var(--txt2);--tab-active-bg:var(--accent);--tab-active-txt:#fff;
+        --btn-sec-bg:var(--bg3);--btn-sec-txt:var(--txt);--btn-sec-border:var(--border);
+        --input-bg:var(--bg3);--input-border:var(--border);--input-focus:var(--accent)
+      }
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;min-height:100vh;font-size:17px;-webkit-font-smoothing:antialiased;padding:0 16px}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit;cursor:pointer;border:none;background:none}
+    input,select{font-family:inherit;font-size:1rem}
+    .container{max-width:var(--max);margin:0 auto;padding:0}
+    header{position:sticky;top:0;z-index:100;background:var(--bg2);border-bottom:1px solid var(--border);backdrop-filter:blur(10px);margin:0 -16px;padding:0 16px}
+    .hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;flex-wrap:wrap}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--accent);letter-spacing:-.5px}
+    .logo svg{width:28px;height:28px}
+    .acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .srch{position:relative;flex:1;max-width:360px;min-width:200px}
+    .srch input{width:100%;padding:12px 16px 12px 48px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:var(--rad2);color:var(--txt);transition:var(--tr);font-size:16px}
+    .srch input:focus{outline:none;border-color:var(--input-focus);box-shadow:0 0 0 3px rgba(230,57,70,.4)}
+    .srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:var(--rad2);font-weight:600;font-size:.95rem;transition:var(--tr);white-space:nowrap;min-height:44px;min-width:44px}
+    .btn-p{background:var(--accent);color:#fff}
+    .btn-p:hover{background:var(--accent2);box-shadow:0 4px 16px rgba(230,57,70,.4);transform:translateY(-1px)}
+    .btn-s{background:var(--btn-sec-bg);color:var(--btn-sec-txt);border:1px solid var(--btn-sec-border)}
+    .btn-s:hover{background:var(--card);border-color:#444}
+    .btn-g{color:var(--txt2);min-width:44px}
+    .btn-g:hover{color:var(--txt);background:var(--bg3)}
+    .btn svg{width:20px;height:20px;flex-shrink:0}
+    .hero{padding:48px 16px;text-align:right;background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%);border-bottom:1px solid var(--border);min-height:min(88vh,760px);display:flex;align-items:center;justify-content:center;margin:0 -16px}
+    .hero-c{max-width:800px;text-align:right}
+    .hero h1{font-size:clamp(2.5rem,7vw,3.5rem);font-weight:800;color:var(--accent);margin-bottom:16px;letter-spacing:-.5px;line-height:1.2}
+    .hero p{font-size:clamp(1.1rem,2.5vw,1.25rem);color:var(--txt2);max-width:600px;margin:0 auto 24px;line-height:1.7;text-align:right}
+    .hero-a{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+    main{display:grid;grid-template-columns:1fr;gap:20px;padding:20px 0}
+    @media(min-width:1024px){main{grid-template-columns:var(--side) 1fr;align-items:start}}
+    aside{position:sticky;top:140px;height:fit-content;max-height:calc(100vh - 160px);overflow-y:auto;padding:0 8px 0 0}
+    aside::-webkit-scrollbar{width:6px}
+    aside::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+    .sect{display:flex;align-items:center;justify-content:space-between;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:16px;padding:0 4px}
+    .sect .cnt{font-size:.85rem;background:var(--bg3);padding:4px 10px;border-radius:100px;color:var(--txt2);font-weight:600;min-height:28px;display:flex;align-items:center}
+    .tabs{display:flex;gap:4px;background:var(--tab-bg);padding:4px;border-radius:var(--rad);margin-bottom:16px;overflow-x:auto}
+    .tab{padding:12px 18px;border-radius:var(--rad2);font-weight:600;font-size:.9rem;color:var(--tab-txt);white-space:nowrap;transition:var(--tr);min-height:44px;background:transparent;border:none}
+    .tab.on{background:var(--tab-active-bg);color:var(--tab-active-txt);box-shadow:var(--sh)}
+    .tab:hover:not(.on){color:var(--txt);background:var(--card)}
+    .clist{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .citem{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--rad);transition:var(--tr);cursor:pointer;position:relative}
+    .citem:hover{border-color:var(--accent);transform:translateX(-4px);box-shadow:0 4px 16px #0006}
+    .citem.on{border-color:var(--accent);background:rgba(230,57,70,.12);box-shadow:0 0 0 1px var(--accent)}
+    .citem.play::before{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--accent);border-radius:0 var(--rad) var(--rad) 0}
+    .cav{width:48px;height:48px;border-radius:var(--rad2);background:var(--bg3);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;border:1px solid var(--border)}
+    .cav svg{width:24px;height:24px;color:var(--muted)}
+    .cinf{flex:1;min-width:0;text-align:right}
+    .cname{font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt)}
+    .cmeta{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font-size:.85rem;font-weight:700;min-height:28px}
+    .badge.live{background:rgba(46,204,113,.15);color:var(--ok)}
+    .badge.http{background:rgba(243,156,18,.15);color:var(--warn)}
+    .badge.iframe{background:rgba(230,57,70,.15);color:var(--accent)}
+    .badge.unavailable{background:rgba(231,76,60,.15);color:var(--err)}
+    .tag{background:var(--bg3);padding:4px 10px;border-radius:100px;color:var(--txt2);font-size:.85rem;font-weight:500;min-height:28px;display:inline-flex;align-items:center}
+    .cfav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:var(--tr);flex-shrink:0}
+    .cfav:hover{background:var(--bg3);color:var(--gold)}
+    .cfav.on{color:var(--gold)}
+    .cfav svg{width:20px;height:20px}
+    .empty{text-align:center;padding:40px 20px;color:var(--muted)}
+    .empty svg{width:48px;height:48px;margin-bottom:12px;opacity:.5}
+    .empty p{font-size:1rem}
+    .parea{display:flex;flex-direction:column;gap:16px}
+    .pwrap{position:relative;background:#000;border-radius:var(--rad);overflow:hidden;aspect-ratio:16/9;min-height:300px;box-shadow:var(--sh)}
+    .pwrap video,.pwrap iframe{width:100%;height:100%;background:#000}
+    .pwrap iframe{border:none}
+    .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--txt2);text-align:center;padding:24px;height:100%}
+    .ph svg{width:80px;height:80px;opacity:.4;color:var(--muted)}
+    .ph h3{font-size:1.25rem;color:var(--txt);font-weight:600}
+    .ph p{font-size:1rem;max-width:360px;color:var(--txt2)}
+    .perr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,.9);color:var(--txt);text-align:center;padding:24px;z-index:10;height:100%}
+    .perr svg{width:56px;height:56px;color:var(--err)}
+    .perr h3{font-size:1.15rem;font-weight:600}
+    .perr p{color:var(--txt2);max-width:360px;font-size:.95rem}
+    .perr .btn{margin-top:8px}
+    .load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7);z-index:5}
+    .spin{width:48px;height:48px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite}
+    @keyframes sp{to{transform:rotate(360deg)}}
+    .pctrl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--rad);flex-wrap:wrap}
+    .cgrp{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .cbtn{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--txt2);background:var(--bg3);transition:var(--tr);min-width:44px;min-height:44px}
+    .cbtn:hover{background:var(--accent);color:#fff}
+    .cbtn.on{background:var(--accent);color:#fff}
+    .cbtn svg{width:22px;height:22px}
+    .vol{width:120px;height:4px;-webkit-appearance:none;appearance:none;background:var(--border);border-radius:2px;outline:none;cursor:pointer;min-height:44px}
+    .vol::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;box-shadow:0 2px 6px rgba(230,57,70,.4)}
+    .time{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--txt2);min-width:110px;text-align:center}
+    .fsbtn{margin-left:auto}
+    .np{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--rad);flex-wrap:wrap}
+    .npi{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+    .npav{width:44px;height:44px;border-radius:var(--rad2);background:var(--bg3);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;border:1px solid var(--border)}
+    .npav svg{width:20px;height:20px;color:var(--muted)}
+    .npt{display:flex;flex-direction:column;min-width:0}
+    .npn{font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .npm{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .livei{display:inline-flex;align-items:center;gap:4px;color:var(--ok);font-size:.85rem;font-weight:700}
+    .livei::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pl 1.5s ease-in-out infinite}
+    @keyframes pl{0%,100%{opacity:1}50%{opacity:.4}}
+    .mp{display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--card);border-top:1px solid var(--border);box-shadow:0 -4px 24px #0005;padding:12px 16px;transform:translateY(100%);transition:transform .3s;margin:0 -16px}
+    .mp.on{transform:translateY(0)}
+    .mpc{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1000px;margin:0 auto}
+    .mpi{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+    .mpav{width:40px;height:40px;border-radius:var(--rad2);background:var(--bg3);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;border:1px solid var(--border)}
+    .mpt{display:flex;flex-direction:column;min-width:0}
+    .mpn{font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mpm{font-size:.75rem;color:var(--muted)}
+    .mpctrl{display:flex;align-items:center;gap:8px}
+    .mpbtn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--txt2);background:var(--bg3);transition:var(--tr);min-width:40px;min-height:40px}
+    .mpbtn:hover{background:var(--accent);color:#fff}
+    .mpbtn svg{width:18px;height:18px}
+    @media(max-width:768px){.mp.on{display:block}.pctrl{display:none}}
+    footer{margin-top:40px;padding:32px 16px;border-top:1px solid var(--border);background:var(--bg2);margin:40px -16px 0 -16px}
+    .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:var(--max);margin:0 auto}
+    .fc h4{font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:16px}
+    .fl{list-style:none;display:flex;flex-direction:column;gap:12px}
+    .fl a{display:block;color:var(--txt2);font-size:.95rem;transition:var(--tr);padding:8px 0;min-height:44px;line-height:1.6}
+    .fl a:hover{color:var(--accent)}
+    .disc{text-align:center;margin-top:24px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem;line-height:1.7}
+    .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--txt);padding:12px 24px;border-radius:var(--rad);box-shadow:var(--sh);z-index:300;animation:fi .3s ease;font-size:.95rem}
+    @media(prefers-reduced-motion:reduce){*, *::before, *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+    @keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .citem{animation:fi .3s ease backwards}
+    .citem:nth-child(1){animation-delay:.02s}.citem:nth-child(2){animation-delay:.04s}.citem:nth-child(3){animation-delay:.06s}.citem:nth-child(4){animation-delay:.08s}.citem:nth-child(5){animation-delay:.1s}.citem:nth-child(6){animation-delay:.12s}.citem:nth-child(7){animation-delay:.14s}.citem:nth-child(8){animation-delay:.16s}.citem:nth-child(9){animation-delay:.18s}.citem:nth-child(10){animation-delay:.2s}.citem:nth-child(11){animation-delay:.22s}.citem:nth-child(12){animation-delay:.24s}.citem:nth-child(13){animation-delay:.26s}.citem:nth-child(14){animation-delay:.28s}.citem:nth-child(15){animation-delay:.3s}
+    .citem,.btn,.cbtn,.tab,.cfav,.mpbtn,.srch input,.vol{transition:transform var(--tr),opacity var(--tr),color var(--tr),background-color var(--tr),border-color var(--tr),box-shadow var(--tr)}
+    #debug{position:fixed;bottom:0;left:0;right:0;max-height:200px;overflow:auto;background:#000;color:#0f0;font:12px monospace;padding:8px;z-index:9999;direction:ltr;text-align:left;display:none}
+    #debug.show{display:block}
+    .hidden{display:none!important}
+  </style>
 </head>
 <body>
-  <header class="top-bar" role="banner">
-    <div class="top-bar-inner">
-      <div class="logo" aria-label="שידורים חיים - דף הבית">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <polygon points="23 7 16 12 23 17 23 7"></polygon>
-          <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-        </svg>
+  <header role="banner">
+    <div class="container hdr">
+      <a href="#" class="logo" aria-label="שידורים חיים ישראליים">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
         <span>שידורים חיים</span>
+      </a>
+      <div class="srch" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="searchInput" placeholder="חפש ערוץ..." aria-label="חפש ערוץ" autocomplete="off">
       </div>
-      <div class="search-wrap" role="search">
-        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="search" id="search-input" placeholder="חיפוש ערוץ..." aria-label="חיפוש ערוץ" autocomplete="off">
-        <button id="clear-search" class="icon-btn" aria-label="נקה חיפוש" hidden>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+      <div class="acts">
+        <button class="btn btn-g" id="themeToggle" aria-label="החלף מצב כהה/בהיר" title="מצב כהה/בהיר">
+          <svg id="tsun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg id="tmoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
       </div>
-      <button id="menu-btn" class="icon-btn" aria-label="תפריט קטגוריות" aria-expanded="false" aria-controls="side-menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
     </div>
   </header>
-
-  <nav id="side-menu" class="side-menu" role="navigation" aria-label="תפריט קטגוריות">
-    <div class="menu-header">
-      <h2>קטגוריות</h2>
-      <button id="close-menu" class="icon-btn" aria-label="סגור תפריט">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
+  <section class="hero" aria-labelledby="ht">
+    <div class="container">
+      <div class="hero-c">
+        <h1 id="ht">שידורים חיים <span>ישראליים</span></h1>
+        <p>ערוצי טלוויזיה ורדיו בשידור חי — נגן מתקדם, מועדפים, חיפוש ושמירת מצב. מקורות: iptv-org, Free-TV, AutoM3U.</p>
+        <div class="hero-a">
+          <button class="btn btn-p" id="heroCta" aria-label="התחל לצפות">התחל לצפות</button>
+          <button class="btn btn-s" id="heroCtaFav" aria-label="צפה במועדפים">המועדפים שלי</button>
+        </div>
+      </div>
     </div>
-    <ul class="menu-list" role="listbox" aria-label="בחר קטגוריה">
-      <li role="option" data-filter="all" aria-selected="true">הכל</li>
-      <li role="option" data-filter="general">כללי</li>
-      <li role="option" data-filter="news">חדשות</li>
-      <li role="option" data-filter="sports">ספורט</li>
-      <li role="option" data-filter="kids">ילדים</li>
-      <li role="option" data-filter="religious">דת</li>
-      <li role="option" data-filter="music">מוזיקה</li>
-      <li role="option" data-filter="entertainment">בידור</li>
-      <li role="option" data-filter="education">חינוך</li>
-      <li role="option" data-filter="radio">רדיו</li>
-    </ul>
-    <div class="menu-footer">
-      <button id="refresh-btn" class="btn btn-secondary">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <polyline points="23 4 23 10 17 10"></polyline>
-          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-        </svg>
-        רענן רשימה
-      </button>
-      <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener" class="source-link">
-        מקור: iptv-org
-      </a>
+  </section>
+  <main class="container" role="main">
+    <aside class="sidebar" aria-label="רשימת ערוצים">
+      <div class="tabs" role="tablist" aria-label="סינון לפי קטגוריה">
+        <button class="tab on" role="tab" aria-selected="true" data-filter="all">הכל</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="tv">טלוויזיה</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="radio">רדיו</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="favorites">מועדפים</button>
+      </div>
+      <div class="sect"><span>ערוצים זמינים</span><span class="cnt" id="channelCount">0</span></div>
+      <ul class="clist" id="channelList" role="listbox" aria-label="רשימת ערוצים"></ul>
+      <div class="empty" id="emptyState" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><p>לא נמצאו ערוצים תואמים</p></div>
+    </aside>
+    <section class="parea" aria-label="נגן שידור חי">
+      <div class="pwrap" id="playerWrapper">
+        <div class="ph" id="playerPlaceholder" role="status" aria-live="polite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <h3>בחר ערוץ מהרשימה</h3>
+          <p>לחץ על ערוץ כלשהו בסרגל הצד כדי להתחיל לצפות או להאזין בשידור חי</p>
+        </div>
+        <video id="videoPlayer" playsinline controls preload="metadata" class="hidden" aria-label="נגן וידאו חי"></video>
+        <iframe id="iframePlayer" class="hidden" title="שידור חי" allow="autoplay; encrypted-media" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="load hidden" id="loadingOverlay" aria-hidden="true"><div class="spin" aria-hidden="true"></div></div>
+        <div class="perr hidden" id="playerError" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15.9 9.9l-6.6 6.6M9.3 9.3l6.6 6.6"/></svg>
+          <h3 id="errorTitle">לא ניתן לטעון את השידור</h3>
+          <p id="errorMessage">נסה ערוץ אחר או פתח באתר הרשמי</p>
+          <a id="officialLink" class="btn btn-p" href="#" target="_blank" rel="noopener">פתח באתר הרשמי</a>
+        </div>
+      </div>
+      <div class="np hidden" id="nowPlaying">
+        <div class="npi">
+          <div class="npav" id="nowPlayingAvatar"></div>
+          <div class="npt">
+            <div class="npn" id="nowPlayingName"></div>
+            <div class="npm"><span class="livei" id="liveIndicator">חי</span><span id="nowPlayingCategory"></span><span id="nowPlayingStatus"></span></div>
+          </div>
+        </div>
+        <div class="cgrp">
+          <button class="cbtn" id="miniFavBtn" aria-label="הוסף למועדפים" title="מועדפים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          <button class="cbtn" id="shareBtn" aria-label="שתף ערוץ" title="שתף"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51a5 5 0 0 1 7.41 0M8.59 17.49a5 5 0 0 1 0 7.07"/></svg></button>
+        </div>
+      </div>
+      <div class="pctrl" id="playerControls" hidden>
+        <div class="cgrp">
+          <button class="cbtn" id="rewindBtn" aria-label="אחורה 10ש" title="אחורה 10ש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12a11 11 0 0 1 22 0"/><path d="M11 12l-4-4"/><path d="M11 12l-4 4"/></svg></button>
+          <button class="cbtn" id="playPauseBtn" aria-label="הפעל/השהה" title="הפעל/השהה"><svg id="playIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg><svg id="pauseIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+          <button class="cbtn" id="forwardBtn" aria-label="קדימה 10ש" title="קדימה 10ש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12a11 11 0 0 1 22 0"/><path d="M13 12l4-4"/><path d="M13 12l4 4"/></svg></button>
+        </div>
+        <div class="cgrp">
+          <span class="time" id="timeDisplay">0:00 / 0:00</span>
+          <input type="range" class="vol" id="volumeSlider" min="0" max="1" step="0.1" value="0.8" aria-label="עוצמת קול">
+          <button class="cbtn" id="muteBtn" aria-label="השתק/בטל השתקה" title="השתק"><svg id="vhi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><svg id="vlo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><svg id="vmu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg></button>
+        </div>
+        <button class="cbtn fsbtn" id="fullscreenBtn" aria-label="מסך מלא" title="מסך מלא"><svg id="fsi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg id="fso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2-2v-3M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
+      </div>
+    </section>
+    <div class="mp" id="miniPlayer" role="region" aria-label="נגן מוקטן" hidden>
+      <div class="mpc">
+        <div class="mpi"><div class="mpav" id="miniPlayerAvatar"></div><div class="mpt"><div class="mpn" id="miniPlayerName"></div><div class="mpm" id="miniPlayerMeta"></div></div></div>
+        <div class="mpctrl">
+          <button class="mpbtn" id="miniPlayPauseBtn" aria-label="הפעל/השהה"><svg id="mpi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg><svg id="mpa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+          <button class="mpbtn" id="miniMuteBtn" aria-label="השתק/בטל השתקה"><svg id="mvhi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><svg id="mvmu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg></button>
+          <button class="mpbtn" id="miniCloseBtn" aria-label="סגור נגן מוקטן"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+      </div>
     </div>
-  </nav>
-  <div id="menu-overlay" class="menu-overlay" hidden></div>
+  </main>
+  <footer role="contentinfo">
+    <div class="fg">
+      <div class="fc"><h4>מקורות מידע</h4><ul class="fl"><li><a href="https://iptv-org.github.io/iptv/countries/il.m3u" target="_blank" rel="noopener">iptv-org ישראל</a></li><li><a href="https://github.com/Free-TV/IPTV/blob/master/lists/israel.md" target="_blank" rel="noopener">Free-TV ישראל</a></li><li><a href="https://autom3u.com" target="_blank" rel="noopener">AutoM3U</a></li></ul></div>
+      <div class="fc"><h4>ערוצים רשמיים</h4><ul class="fl"><li><a href="https://www.kan.org.il/live/" target="_blank" rel="noopener">כאן 11</a></li><li><a href="https://13tv.co.il/live/" target="_blank" rel="noopener">רשת 13</a></li><li><a href="https://www.now14.co.il/live" target="_blank" rel="noopener">ערוץ 14</a></li><li><a href="https://www.youtube.com/@israel9tv/live" target="_blank" rel="noopener">ערוץ 9</a></li><li><a href="https://main.knesset.gov.il/Activity/Pages/LiveStream.aspx" target="_blank" rel="noopener">ערוץ הכנסת</a></li></ul></div>
+      <div class="fc"><h4>מגבלות ידועות</h4><ul class="fl"><li>קשת 12 - אין HLS ציבורי</li><li>ספורט 5/ONE - DRM</li><li>HTTP נחסם ב-HTTPS</li><li>CORS חוסם בלי פרוקסי</li><li>Geo-block: רשת 13</li></ul></div>
+      <div class="fc"><h4>טכנולוגיות</h4><ul class="fl"><li>hls.js</li><li>localStorage</li><li>Cloudflare Worker</li><li>RTL + עברית</li></ul></div>
+    </div>
+    <div class="disc">דף זה מרכז קישורים זמינים לציבור ממקורות פתוחים. אין אנו מאחסנים תוכן. כל הזכויות לבעלי התוכן. לשימוש אישי בלבד.</div>
+  </footer>
+  <div id="debug"></div>
+  <script>
+    // ===== 1. CONFIG =====
+    const CONFIG = {
+      STORE_KEY: 'liveTV.v1',
+      HLS_CDN: 'https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js',
+      CHANNELS: [
+        {id:'kan11',name:'כאן 11',cat:'tv',type:'hls',url:'https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/kan11/live.livx/playlist.m3u8',alt:'https://n-160-3.cdn.avcom-bezeq.tv/webcache/redge-il/livehls/oil/kancdn-live/live/kan11/live.livx/playlist.m3u8',st:'live',off:'https://www.kan.org.il/live/'},
+        {id:'reshet13',name:'ערוץ 13 (רשת)',cat:'tv',type:'hls',url:'https://d2xg1g9o5vns8m.cloudfront.net/out/v1/0855d703f7d5436fae6a9c7ce8ca5075/index.m3u8',st:'live',off:'https://13tv.co.il/live/',geo:true},
+        {id:'channel14',name:'ערוץ 14 (עכשיו 14)',cat:'tv',type:'hls',url:'https://r.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8',alt:'https://channel14-live-consume.immergo.tv/output/master.m3u8',st:'live',off:'https://www.now14.co.il/live'},
+        {id:'channel9',name:'ערוץ 9',cat:'tv',type:'iframe',url:'https://www.youtube.com/embed/live_stream?channel=UC_x5XG1OV2P6uZZ5FSM9Ttw',st:'iframe',off:'https://www.youtube.com/@israel9tv/live'},
+        {id:'makan33',name:'מכאן 33',cat:'tv',type:'hls',url:'https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/makan/live.livx/playlist.m3u8',st:'live',off:'https://www.kan.org.il/live/radio/makan33/'},
+        {id:'chinuchit',name:'כאן חינוכית',cat:'tv',type:'hls',url:'http://stream.mcquack.net/378/index.m3u8',st:'http',off:'https://www.kan.org.il/live/tv/educational/'},
+        {id:'knesset',name:'ערוץ הכנסת',cat:'tv',type:'hls',url:'http://stream.mcquack.net/48/index.m3u8',alt:'http://w3.013.gostreaming.tv:1935/Knesset/myStream/playlist.m3u8',st:'http',off:'https://main.knesset.gov.il/Activity/Pages/LiveStream.aspx'},
+        {id:'sport5',name:'ערוץ הספורט 5',cat:'tv',type:'hls',url:'http://stream.mcquack.net/212/index.m3u8',alt:'http://str2.iptvhd.ru:8080/5sport/index.m3u8',st:'http',off:'https://sport5.co.il'},
+        {id:'sport5stars',name:'5Sport Stars',cat:'tv',type:'hls',url:'http://1f93dd99.cbilant.com/iptv/FM2YENVSTBPDB8TVMWRDHWGP/12232/index.m3u8',st:'http',off:'https://sport5.co.il'},
+        {id:'hala',name:'Hala TV',cat:'tv',type:'hls',url:'https://stream.panet.com/edge/halaTV/playlist.m3u8',st:'live',off:'https://www.hala.tv'},
+        {id:'hidabroot',name:'הידברות',cat:'tv',type:'hls',url:'https://cdn.cybercdn.live/HidabrootIL/Live97/playlist.m3u8',st:'live',off:'https://www.hidabroot.org'},
+        {id:'shopping',name:'ערוץ הקניות',cat:'tv',type:'hls',url:'https://shoppingil-rewriter.vidnt.com/index.m3u8',st:'live',off:'https://shoppingil.co.il'},
+        {id:'keshet12',name:'קשת 12',cat:'tv',type:'unavailable',st:'unavailable',off:'https://www.mako.co.il/tv-live',note:'אין HLS ציבורי יציב'},
+        {id:'one',name:'ONE (ערוץ הספורט)',cat:'tv',type:'unavailable',st:'unavailable',off:'https://www.one.co.il',note:'DRM, מנוי בלבד'},
+        {id:'kanbox',name:'כאן BOX',cat:'tv',type:'unavailable',st:'unavailable',off:'https://www.kan.org.il/box/',note:'VOD, לא לינארי'},
+        {id:'galgalatz',name:'גלגלצ',cat:'radio',type:'audio',url:'https://glzwizzlv.bynetcdn.com/glglz_mp3',st:'live',off:'https://www.kan.org.il/live/radio/galgalatz/'},
+        {id:'glz',name:'גלי צה"ל',cat:'radio',type:'audio',url:'https://glzwizzlv.bynetcdn.com/glz_mp3',st:'live',off:'https://www.galatz.co.il'},
+        {id:'kan88',name:'כאן 88',cat:'radio',type:'audio',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_88.mp3',st:'live',off:'https://www.kan.org.il/live/radio/kan88/'},
+        {id:'kanbet',name:'כאן ב',cat:'radio',type:'audio',url:'https://25583.live.streamtheworld.com/KAN_BET.mp3',st:'live',off:'https://www.kan.org.il/live/radio/kan-bet/'},
+        {id:'kangimel',name:'כאן גימל',cat:'radio',type:'audio',url:'https://27873.live.streamtheworld.com/KAN_GIMEL.mp3',st:'live',off:'https://www.kan.org.il/live/radio/kan-gimel/'},
+        {id:'radio103',name:'103FM',cat:'radio',type:'audio',url:'https://cdn.cybercdn.live/103FM/Live/icecast.audio',st:'live',off:'https://103fm.maariv.co.il'},
+        {id:'radius100',name:'רדיוס 100FM',cat:'radio',type:'audio',url:'https://gb25.streamgates.net/radios-audio/100fm/icecast.audio',st:'live',off:'https://100fm.co.il'},
+        {id:'eco99',name:'Eco99FM',cat:'radio',type:'audio',url:'http://eco01.mediacast.co.il/ecolive/99fm/icecast.audio',st:'http',off:'https://eco99fm.co.il'}
+      ],
+      ICONS: {
+        tv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+        radio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/></svg>',
+        heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+        heartF: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+      }
+    };
 
-  <main class="main-content" role="main">
-    <section id="player-section" class="player-section" aria-label="נגן שידור חי">
-      <div class="player-wrapper">
-        <div id="video-container" class="video-container">
-          <video id="video-player" playsinline controls aria-label="נגן שידור חי" poster=""></video>
-          <div id="error-banner" class="error-banner" hidden role="alert">
-            <div class="error-banner-content">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-              </svg>
-              <div class="error-banner-text">
-                <strong id="error-title">לא ניתן לטעון את השידור</strong>
-                <span id="error-message">נסה מקור חלופי או פתח באתר הרשמי</span>
-              </div>
-              <div class="error-banner-actions">
-                <button id="try-alt-source" class="btn btn-primary" hidden>נסה מקור חלופי</button>
-                <a id="open-official" href="#" target="_blank" rel="noopener" class="btn btn-secondary">פתח באתר הרשמי</a>
-              </div>
+    // ===== 2. STATE (single object) =====
+    const state = {
+      channels: CONFIG.CHANNELS,
+      filter: 'all',
+      search: '',
+      currentId: null,
+      favorites: [],
+      volume: 0.8,
+      dark: true,
+      hlsLoaded: false,
+      hlsInstance: null,
+      isMobile: window.innerWidth <= 768,
+      debugMode: false,
+      lastChannel: null
+    };
+
+    // ===== 3. PURE LOGIC FUNCTIONS =====
+    function filterChannels(channels, filter, search) {
+      const q = search.trim().toLowerCase();
+      return channels.filter(c => {
+        const matchFilter = filter === 'all' || c.cat === filter || (filter === 'favorites' && state.favorites.includes(c.id));
+        const matchSearch = !q || c.name.toLowerCase().includes(q) || (c.note && c.note.toLowerCase().includes(q));
+        return matchFilter && matchSearch;
+      });
+    }
+
+    function getChannelById(id) {
+      return state.channels.find(c => c.id === id) || null;
+    }
+
+    function isFavorite(id) {
+      return state.favorites.includes(id);
+    }
+
+    function toggleFavorite(id) {
+      const idx = state.favorites.indexOf(id);
+      if (idx >= 0) state.favorites.splice(idx, 1);
+      else state.favorites.push(id);
+    }
+
+    function formatTime(sec) {
+      if (isNaN(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + s.toString().padStart(2, '0');
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function debounce(fn, ms) {
+      let timer;
+      return function(...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), ms);
+      };
+    }
+
+    // ===== 4. RENDER (draws UI from state) =====
+    function render() {
+      const filtered = filterChannels(state.channels, state.filter, state.search);
+      const countEl = document.getElementById('channelCount');
+      const listEl = document.getElementById('channelList');
+      const emptyEl = document.getElementById('emptyState');
+
+      countEl.textContent = filtered.length;
+      emptyEl.hidden = filtered.length > 0;
+
+      listEl.innerHTML = filtered.map((c, i) => {
+        const fav = isFavorite(c.id);
+        const active = state.currentId === c.id;
+        const playing = active && !videoEl.paused && !videoEl.ended;
+        const statusClass = c.st === 'live' ? 'live' : c.st === 'http' ? 'http' : c.st === 'iframe' ? 'iframe' : 'unavailable';
+        const statusText = c.st === 'live' ? 'חי' : c.st === 'http' ? 'HTTP' : c.st === 'iframe' ? 'YouTube' : 'לא זמין';
+        const catText = c.cat === 'tv' ? 'טלוויזיה' : 'רדיו';
+        const icon = CONFIG.ICONS[c.cat];
+
+        return `<li class="citem ${active ? 'on' : ''} ${playing ? 'play' : ''}" data-id="${c.id}" role="option" aria-selected="${active}" tabindex="0">
+          <div class="cav" aria-hidden="true">${icon}</div>
+          <div class="cinf">
+            <div class="cname">${escapeHtml(c.name)}</div>
+            <div class="cmeta">
+              <span class="badge ${statusClass}">${statusText}</span>
+              <span class="tag">${catText}</span>
             </div>
           </div>
-          <div id="loading-overlay" class="loading-overlay" hidden>
-            <div class="spinner" aria-hidden="true"></div>
-            <p>טוען שידור...</p>
-          </div>
-        </div>
-        <div id="channel-info" class="channel-info" hidden>
-          <img id="channel-logo" src="" alt="" aria-hidden="true">
-          <div class="channel-details">
-            <h2 id="channel-name"></h2>
-            <span id="channel-category" class="category-badge"></span>
-          </div>
-          <button id="fav-btn" class="icon-btn fav-btn" aria-label="הוסף למועדפים" aria-pressed="false">
-            <svg class="star-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-            <svg class="star-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" hidden>
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-          </button>
-        </div>
-      </div>
+          <button class="cfav ${fav ? 'on' : ''}" data-id="${c.id}" aria-label="${fav ? 'הסר' : 'הוסף'} למועדפים" aria-pressed="${fav}" tabindex="-1">${fav ? CONFIG.ICONS.heartF : CONFIG.ICONS.heart}</button>
+        </li>`;
+      }).join('');
 
-      <div id="mini-player" class="mini-player" hidden role="region" aria-label="נגן מוקטן">
-        <div class="mini-player-content">
-          <img id="mini-logo" src="" alt="" aria-hidden="true">
-          <div class="mini-info">
-            <span id="mini-name"></span>
-            <span id="mini-status" class="live-badge">חי</span>
-          </div>
-          <div class="mini-controls">
-            <button id="mini-play" class="icon-btn" aria-label="הפעל/השהה">
-              <svg class="play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
-              <svg class="pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
-                <rect x="6" y="4" width="4" height="16"></rect>
-                <rect x="14" y="4" width="4" height="16"></rect>
-              </svg>
-            </button>
-            <button id="mini-expand" class="icon-btn" aria-label="הגדל נגן">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
+      // Bind list events
+      listEl.querySelectorAll('.citem').forEach(item => {
+        item.onclick = e => { if (!e.target.closest('.cfav')) selectChannel(item.dataset.id); };
+        item.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectChannel(item.dataset.id); } };
+      });
+      listEl.querySelectorAll('.cfav').forEach(btn => {
+        btn.onclick = e => { e.stopPropagation(); toggleFavorite(btn.dataset.id); save(); render(); updateNowPlaying(); };
+      });
 
-    <section id="channels-section" class="channels-section" aria-label="רשימת ערוצים">
-      <div class="section-header">
-        <h2 id="section-title">ערוצים</h2>
-        <span id="channel-count" class="count-badge" aria-live="polite">0 ערוצים</span>
-      </div>
-      <div id="channels-grid" class="channels-grid" role="list" aria-label="רשימת ערוצים זמינים"></div>
-      <div id="empty-state" class="empty-state" hidden>
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-          <path d="M8 21h8M12 17v4"></path>
-        </svg>
-        <h3>לא נמצאו ערוצים</h3>
-        <p>נסה לשנות את החיפוש או הקטגוריה</p>
-      </div>
-    </section>
+      // Update tabs
+      document.querySelectorAll('.tab').forEach(t => {
+        t.classList.toggle('on', t.dataset.filter === state.filter);
+        t.setAttribute('aria-selected', t.dataset.filter === state.filter);
+      });
 
-    <section id="favorites-section" class="favorites-section" aria-label="ערוצים מועדפים" hidden>
-      <div class="section-header">
-        <h2>מועדפים</h2>
-        <span id="fav-count" class="count-badge">0</span>
-      </div>
-      <div id="favorites-grid" class="channels-grid" role="list" aria-label="ערוצים מועדפים"></div>
-      <div id="fav-empty" class="empty-state" hidden>
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-        </svg>
-        <h3>אין מועדפים עדיין</h3>
-        <p>לחץ על הכוכב בערוץ כדי להוסיף אותו</p>
-      </div>
-    </section>
-  </main>
+      // Update search input
+      document.getElementById('searchInput').value = state.search;
 
-  <footer class="app-footer" role="contentinfo">
-    <div class="footer-content">
-      <p>נתונים מ־<a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> | נבנה עם ❤️ לקהילה</p>
-      <p id="last-updated"></p>
-      <nav class="footer-nav" aria-label="קישורים נוספים">
-        <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">מאגר הפלייליסטים</a>
-        <a href="https://github.com/Free-TV/IPTV" target="_blank" rel="noopener">Free-TV</a>
-        <a href="https://hls.js.org/" target="_blank" rel="noopener">hls.js</a>
-      </nav>
-    </div>
-  </footer>
+      debugLog('Rendered ' + filtered.length + ' channels, filter=' + state.filter);
+    }
 
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js" crossorigin="anonymous"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/parser.js"></script>
-  <script src="js/player.js"></script>
-  <script src="js/app.js"></script>
+    function updateNowPlaying() {
+      const c = getChannelById(state.currentId);
+      const np = document.getElementById('nowPlaying');
+      const npa = document.getElementById('nowPlayingAvatar');
+      const npn = document.getElementById('nowPlayingName');
+      const npc = document.getElementById('nowPlayingCategory');
+      const nps = document.getElementById('nowPlayingStatus');
+      const mfb = document.getElementById('miniFavBtn');
+      const li = document.getElementById('liveIndicator');
+
+      if (!c) { np.classList.add('hidden'); return; }
+
+      np.classList.remove('hidden');
+      npa.innerHTML = CONFIG.ICONS[c.cat];
+      npn.textContent = c.name;
+      npc.textContent = c.cat === 'tv' ? 'טלוויזיה' : 'רדיו';
+      nps.innerHTML = '<span class="badge ' + (c.st === 'live' ? 'live' : c.st === 'http' ? 'http' : c.st === 'iframe' ? 'iframe' : 'unavailable') + '">' + (c.st === 'live' ? 'חי' : c.st === 'http' ? 'HTTP' : c.st === 'iframe' ? 'YouTube' : 'לא זמין') + '</span>';
+      mfb.classList.toggle('on', isFavorite(c.id));
+      mfb.innerHTML = isFavorite(c.id) ? CONFIG.ICONS.heartF : CONFIG.ICONS.heart;
+      li.style.display = (c.type === 'hls' || c.type === 'audio') && !videoEl.paused ? 'inline-flex' : 'none';
+    }
+
+    function updateMiniPlayer() {
+      const c = getChannelById(state.currentId);
+      const mp = document.getElementById('miniPlayer');
+      const mpa = document.getElementById('miniPlayerAvatar');
+      const mpn = document.getElementById('miniPlayerName');
+      const mpm = document.getElementById('miniPlayerMeta');
+
+      if (!c || state.isMobile) { mp.classList.remove('on'); setTimeout(() => mp.hidden = true, 300); return; }
+
+      mpa.innerHTML = CONFIG.ICONS[c.cat];
+      mpn.textContent = c.name;
+      mpm.textContent = (c.cat === 'tv' ? 'טלוויזיה' : 'רדיו') + ' • חי';
+      mp.hidden = false;
+      requestAnimationFrame(() => mp.classList.add('on'));
+    }
+
+    function updatePlayPauseIcons(playing) {
+      document.getElementById('playIcon').classList.toggle('hidden', playing);
+      document.getElementById('pauseIcon').classList.toggle('hidden', !playing);
+      document.getElementById('miniPlayIcon').classList.toggle('hidden', playing);
+      document.getElementById('miniPauseIcon').classList.toggle('hidden', !playing);
+    }
+
+    function updateVolumeIcons(vol, muted) {
+      const showHigh = !muted && vol > 0.5;
+      const showLow = !muted && vol > 0 && vol <= 0.5;
+      const showMute = muted || vol === 0;
+      document.getElementById('vhi').classList.toggle('hidden', !showHigh);
+      document.getElementById('vlo').classList.toggle('hidden', !showLow);
+      document.getElementById('vmu').classList.toggle('hidden', !showMute);
+      document.getElementById('mvhi').classList.toggle('hidden', !( !muted && vol > 0 ));
+      document.getElementById('mvmu').classList.toggle('hidden', !( muted || vol === 0 ));
+    }
+
+    function updateTimeDisplay() {
+      document.getElementById('timeDisplay').textContent = formatTime(videoEl.currentTime) + ' / ' + (isNaN(videoEl.duration) ? '0:00' : formatTime(videoEl.duration));
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.dark);
+      document.getElementById('tsun').classList.toggle('hidden', !state.dark);
+      document.getElementById('tmoon').classList.toggle('hidden', state.dark);
+    }
+
+    function showError(message, url) {
+      document.getElementById('loadingOverlay').classList.add('hidden');
+      document.getElementById('playerError').classList.remove('hidden');
+      document.getElementById('errorMessage').textContent = message;
+      const link = document.getElementById('officialLink');
+      link.href = url || '#';
+      link.style.display = url ? 'inline-flex' : 'none';
+    }
+
+    function showLoading(show) {
+      document.getElementById('loadingOverlay').classList.toggle('hidden', !show);
+    }
+
+    function hideAllPlayers() {
+      videoEl.classList.add('hidden');
+      iframeEl.classList.add('hidden');
+      document.getElementById('playerPlaceholder').classList.remove('hidden');
+      document.getElementById('playerError').classList.add('hidden');
+      showLoading(false);
+    }
+
+    function showVideoPlayer() {
+      videoEl.classList.remove('hidden');
+      iframeEl.classList.add('hidden');
+      document.getElementById('playerPlaceholder').classList.add('hidden');
+    }
+
+    function showIframePlayer() {
+      videoEl.classList.add('hidden');
+      iframeEl.classList.remove('hidden');
+      document.getElementById('playerPlaceholder').classList.add('hidden');
+    }
+
+    function toast(msg) {
+      const d = document.createElement('div');
+      d.className = 'toast';
+      d.textContent = msg;
+      document.body.appendChild(d);
+      setTimeout(() => { d.style.animation = 'fi .3s ease reverse'; setTimeout(() => d.remove(), 300); }, 2000);
+    }
+
+    function debugLog(msg) {
+      const dbg = document.getElementById('debug');
+      const line = document.createElement('div');
+      line.textContent = '[' + new Date().toLocaleTimeString() + '] ' + msg;
+      dbg.appendChild(line);
+      dbg.scrollTop = dbg.scrollHeight;
+    }
+
+    // ===== 5. EVENT HANDLERS (change state, then render) =====
+    function selectChannel(id) {
+      const c = getChannelById(id);
+      if (!c) return;
+
+      // Update active state in list
+      document.querySelectorAll('.citem').forEach(it => { it.classList.remove('on', 'play'); it.setAttribute('aria-selected', 'false'); });
+      const activeItem = document.querySelector('.citem[data-id="' + id + '"]');
+      if (activeItem) { activeItem.classList.add('on'); activeItem.setAttribute('aria-selected', 'true'); }
+
+      stopPlayback();
+
+      if (c.type === 'unavailable') {
+        showError(c.note || 'ערוץ לא זמין', c.off);
+        state.currentId = c.id;
+        updateNowPlaying();
+        return;
+      }
+
+      state.currentId = c.id;
+      state.lastChannel = c.id;
+      save();
+      showLoading(true);
+      hideAllPlayers();
+
+      if (c.type === 'hls') playHLS(c);
+      else if (c.type === 'audio') playAudio(c);
+      else if (c.type === 'iframe') playIframe(c);
+
+      updateNowPlaying();
+      updateMiniPlayer();
+      if (state.isMobile) openMiniPlayer();
+    }
+
+    function playHLS(c) {
+      showVideoPlayer();
+      const tryUrl = (url, isFallback) => {
+        if (window.Hls && Hls.isSupported()) {
+          if (state.hlsInstance) { state.hlsInstance.destroy(); state.hlsInstance = null; }
+          state.hlsInstance = new Hls({ manifestLoadingTimeOut: 10000, manifestLoadingMaxRetry: 2, enableWorker: true, lowLatencyMode: true });
+          state.hlsInstance.loadSource(url);
+          state.hlsInstance.attachMedia(videoEl);
+          state.hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => { videoEl.volume = state.volume; videoEl.play().catch(() => {}); });
+          state.hlsInstance.on(Hls.Events.ERROR, (e, d) => {
+            if (d.fatal) {
+              if (!isFallback && c.alt) { debugLog('HLS failed, trying fallback'); tryUrl(c.alt, true); }
+              else { state.hlsInstance.destroy(); state.hlsInstance = null; showError('השידור נכשל (CORS/Mixed Content). נסה פרוקסי או אתר רשמי.', c.off); }
+            }
+          });
+        } else if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
+          videoEl.src = url;
+          videoEl.volume = state.volume;
+          videoEl.play().catch(() => {});
+          videoEl.onerror = () => { if (!isFallback && c.alt) tryUrl(c.alt, true); else showError('השידור נכשל', c.off); };
+        } else {
+          showError('הדפדפן לא תומך HLS', c.off);
+        }
+      };
+      tryUrl(c.url, false);
+    }
+
+    function playAudio(c) {
+      showVideoPlayer();
+      videoEl.src = c.url;
+      videoEl.volume = state.volume;
+      videoEl.play().catch(() => {});
+      videoEl.onerror = () => showError('השידור נכשל', c.off);
+    }
+
+    function playIframe(c) {
+      showIframePlayer();
+      iframeEl.src = c.url;
+      showLoading(false);
+    }
+
+    function stopPlayback() {
+      if (state.hlsInstance) { state.hlsInstance.destroy(); state.hlsInstance = null; }
+      videoEl.pause();
+      videoEl.src = '';
+      iframeEl.src = '';
+      showLoading(false);
+      document.getElementById('playerError').classList.add('hidden');
+    }
+
+    function togglePlayPause() {
+      if (videoEl.paused || videoEl.ended) videoEl.play().catch(() => {});
+      else videoEl.pause();
+    }
+
+    function seek(seconds) {
+      if (!isNaN(videoEl.duration)) videoEl.currentTime = Math.max(0, Math.min(videoEl.duration, videoEl.currentTime + seconds));
+    }
+
+    function setVolume(val) {
+      const v = parseFloat(val);
+      videoEl.volume = v;
+      videoEl.muted = v === 0;
+      state.volume = v;
+      save();
+      updateVolumeIcons(v, videoEl.muted);
+    }
+
+    function toggleMute() {
+      if (videoEl.muted || videoEl.volume === 0) { videoEl.muted = false; videoEl.volume = state.volume || 0.8; document.getElementById('volumeSlider').value = videoEl.volume; }
+      else { videoEl.muted = true; videoEl.volume = 0; document.getElementById('volumeSlider').value = 0; }
+      updateVolumeIcons(videoEl.volume, videoEl.muted);
+    }
+
+    function toggleFullscreen() {
+      const wrap = document.getElementById('playerWrapper');
+      if (!document.fullscreenElement) { wrap.requestFullscreen().catch(() => {}); document.getElementById('fsi').classList.add('hidden'); document.getElementById('fso').classList.remove('hidden'); }
+      else { document.exitFullscreen(); document.getElementById('fsi').classList.remove('hidden'); document.getElementById('fso').classList.add('hidden'); }
+    }
+
+    function toggleTheme() {
+      state.dark = !state.dark;
+      save();
+      applyTheme();
+    }
+
+    function setFilter(filter) {
+      state.filter = filter;
+      render();
+    }
+
+    function setSearch(query) {
+      state.search = query;
+      render();
+    }
+
+    function shareChannel() {
+      const c = getChannelById(state.currentId);
+      if (!c) return;
+      const url = location.href.split('?')[0] + '?channel=' + c.id;
+      const text = 'צופה עכשיו ב-' + c.name + ' בשידור חי';
+      if (navigator.share) navigator.share({ title: text, text: text, url: url }).catch(() => {});
+      else navigator.clipboard.writeText(url).then(() => toast('הועתק')).catch(() => toast('לא ניתן'));
+    }
+
+    function openMiniPlayer() {
+      const mp = document.getElementById('miniPlayer');
+      mp.hidden = false;
+      requestAnimationFrame(() => mp.classList.add('on'));
+    }
+
+    function closeMiniPlayer() {
+      const mp = document.getElementById('miniPlayer');
+      mp.classList.remove('on');
+      setTimeout(() => mp.hidden = true, 300);
+    }
+
+    function handleKeydown(e) {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === ' ') { e.preventDefault(); togglePlayPause(); }
+      else if (e.key === 'ArrowLeft') seek(-10);
+      else if (e.key === 'ArrowRight') seek(10);
+      else if (e.key === 'ArrowUp') { e.preventDefault(); const v = Math.min(1, parseFloat(document.getElementById('volumeSlider').value) + 0.1); document.getElementById('volumeSlider').value = v; setVolume(v); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); const v = Math.max(0, parseFloat(document.getElementById('volumeSlider').value) - 0.1); document.getElementById('volumeSlider').value = v; setVolume(v); }
+      else if (e.key === 'm') toggleMute();
+      else if (e.key === 'f') toggleFullscreen();
+    }
+
+    function handleResize() {
+      const wasMobile = state.isMobile;
+      state.isMobile = window.innerWidth <= 768;
+      if (wasMobile !== state.isMobile) updateMiniPlayer();
+    }
+
+    function restoreLastChannel() {
+      if (state.lastChannel) {
+        const c = getChannelById(state.lastChannel);
+        if (c && c.type !== 'unavailable') setTimeout(() => selectChannel(state.lastChannel), 500);
+      }
+    }
+
+    function checkUrlParam() {
+      const params = new URLSearchParams(location.search);
+      const ch = params.get('channel');
+      if (ch) { const c = getChannelById(ch); if (c) setTimeout(() => selectChannel(ch), 500); }
+    }
+
+    // ===== 6. LOAD / SAVE (with try/catch) =====
+    function load() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved.favorites) state.favorites = saved.favorites;
+          if (typeof saved.volume === 'number') state.volume = saved.volume;
+          if (typeof saved.dark === 'boolean') state.dark = saved.dark;
+          if (saved.lastChannel) state.lastChannel = saved.lastChannel;
+        }
+      } catch (e) {
+        debugLog('Load failed: ' + e.message);
+        toast('הנתונים השמורים פגומים, התחלתי מחדש');
+      }
+    }
+
+    function save() {
+      try {
+        const toSave = {
+          favorites: state.favorites,
+          volume: state.volume,
+          dark: state.dark,
+          lastChannel: state.lastChannel
+        };
+        localStorage.setItem(CONFIG.STORE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        debugLog('Save failed: ' + e.message);
+        toast('לא הצלחתי לשמור. ייתכן שהזיכרון מלא');
+      }
+    }
+
+    // ===== 7. INIT (called once at the end) =====
+    function init() {
+      debugLog('Init start');
+
+      // Global error handler for debugging
+      window.onerror = (msg, src, line, col, err) => {
+        debugLog('ERROR: ' + msg + ' at ' + line + ':' + col);
+        return false;
+      };
+      window.addEventListener('unhandledrejection', e => {
+        debugLog('UNHANDLED REJECTION: ' + e.reason);
+      });
+
+      load();
+      applyTheme();
+      render();
+
+      // Bind events
+      document.getElementById('themeToggle').onclick = toggleTheme;
+      document.getElementById('searchInput').oninput = debounce(e => setSearch(e.target.value), 150);
+      document.querySelectorAll('.tab').forEach(t => t.onclick = () => setFilter(t.dataset.filter));
+      document.getElementById('heroCta').onclick = () => {
+        const first = state.channels.find(c => c.type !== 'unavailable');
+        if (first) selectChannel(first.id);
+      };
+      document.getElementById('heroCtaFav').onclick = () => setFilter('favorites');
+      document.getElementById('playPauseBtn').onclick = togglePlayPause;
+      document.getElementById('rewindBtn').onclick = () => seek(-10);
+      document.getElementById('forwardBtn').onclick = () => seek(10);
+      document.getElementById('volumeSlider').oninput = e => setVolume(e.target.value);
+      document.getElementById('muteBtn').onclick = toggleMute;
+      document.getElementById('fullscreenBtn').onclick = toggleFullscreen;
+      document.getElementById('miniFavBtn').onclick = () => { if (state.currentId) toggleFavorite(state.currentId); save(); render(); updateNowPlaying(); };
+      document.getElementById('shareBtn').onclick = shareChannel;
+      document.getElementById('miniPlayPauseBtn').onclick = togglePlayPause;
+      document.getElementById('miniMuteBtn').onclick = toggleMute;
+      document.getElementById('miniCloseBtn').onclick = closeMiniPlayer;
+
+      videoEl.onplay = () => { updatePlayPauseIcons(true); const a = document.querySelector('.citem.on'); if (a) a.classList.add('play'); document.getElementById('liveIndicator').style.display = 'inline-flex'; updateMiniPlayer(); };
+      videoEl.onpause = () => { updatePlayPauseIcons(false); document.querySelectorAll('.citem').forEach(it => it.classList.remove('play')); document.getElementById('liveIndicator').style.display = 'none'; };
+      videoEl.ontimeupdate = updateTimeDisplay;
+      videoEl.onloadedmetadata = updateTimeDisplay;
+      videoEl.onerror = () => { if (state.currentId) { const c = getChannelById(state.currentId); if (c && c.alt && !c._fb) { c._fb = true; playHLS(c); } else showError('שגיאה בטעינה', c ? c.off : null); } };
+      videoEl.onwaiting = () => showLoading(true);
+      videoEl.onplaying = () => showLoading(false);
+
+      window.addEventListener('resize', handleResize);
+      window.addEventListener('keydown', handleKeydown);
+      document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { document.getElementById('fsi').classList.remove('hidden'); document.getElementById('fso').classList.add('hidden'); } });
+
+      // Load hls.js dynamically, then finish init
+      if (window.Hls) { state.hlsLoaded = true; finishInit(); }
+      else {
+        const s = document.createElement('script');
+        s.src = CONFIG.HLS_CDN;
+        s.onload = () => { state.hlsLoaded = true; debugLog('hls.js loaded'); finishInit(); };
+        s.onerror = () => { debugLog('hls.js failed to load'); finishInit(); };
+        document.head.appendChild(s);
+      }
+    }
+
+    function finishInit() {
+      restoreLastChannel();
+      checkUrlParam();
+      debugLog('Init done');
+    }
+
+    // DOM shortcuts
+    const videoEl = document.getElementById('videoPlayer');
+    const iframeEl = document.getElementById('iframePlayer');
+
+    // Start
+    init();
+  </script>
 </body>
 </html>
