@@ -266,6 +266,10 @@
   </footer>
   <div id="debug"></div>
   <script>
+    // ===== DOM shortcuts (MUST be first, before any function uses them) =====
+    const videoEl = document.getElementById('videoPlayer');
+    const iframeEl = document.getElementById('iframePlayer');
+
     // ===== 1. CONFIG =====
     const CONFIG = {
       STORE_KEY: 'liveTV.v1',
@@ -811,10 +815,6 @@
       checkUrlParam();
       debugLog('Init done');
     }
-
-    // DOM shortcuts
-    const videoEl = document.getElementById('videoPlayer');
-    const iframeEl = document.getElementById('iframePlayer');
 
     // Start
     init();
