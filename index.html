@@ -3,1657 +3,1139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="מסעדת אלמא - חוויה קולינרית ים תיכונית בלב תל אביב. תפריט עונתי, חומרי גלם מקומיים, ואווירה חמה.">
-  <title>מסעדת אלמא | חוויה קולינרית ים תיכונית</title>
+  <meta name="description" content="שידורים חיים ישראליים - ערוצי טלוויזיה ורדיו בשידור חי עם נגן מתקדם, מועדפים וחיפוש">
+  <title>שידורים חיים ישראליים | Live TV Israel</title>
   <style>
     :root {
-      --burgundy: #7b2d3e;
-      --burgundy-dark: #5a1f2d;
-      --gold: #c9a86b;
-      --gold-light: #e8d5a8;
-      --cream: #faf7f2;
-      --charcoal: #2d2d2d;
-      --charcoal-light: #4a4a4a;
-      --white: #ffffff;
-      --shadow-soft: 0 4px 24px rgba(45, 45, 45, 0.08);
-      --shadow-medium: 0 8px 32px rgba(45, 45, 45, 0.12);
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #141414;
+      --bg-tertiary: #1e1e1e;
+      --bg-card: #1a1a1a;
+      --accent: #e63946;
+      --accent-hover: #ff4d5a;
+      --accent-glow: rgba(230, 57, 70, 0.4);
+      --gold: #f4a261;
+      --text-primary: #ffffff;
+      --text-secondary: #e8e8e8;
+      --text-muted: #b0b0b0;
+      --text-footer: #c0c0c0;
+      --border: #333;
+      --border-light: #444;
+      --success: #2ecc71;
+      --warning: #f39c12;
+      --error: #e74c3c;
       --radius: 12px;
-      --transition: 0.3s ease;
+      --radius-sm: 8px;
+      --transition: 0.2s ease;
+      --shadow: 0 8px 32px rgba(0,0,0,0.5);
+      --shadow-sm: 0 4px 16px rgba(0,0,0,0.4);
       --container: 1200px;
+      --sidebar-width: 320px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-      line-height: 1.6;
-      color: var(--charcoal);
-      background: var(--cream);
-      -webkit-font-smoothing: antialiased;
+    @media (prefers-color-scheme: light) {
+      :root:not(.dark) {
+        --bg-primary: #f8f9fa;
+        --bg-secondary: #ffffff;
+        --bg-tertiary: #f1f3f5;
+        --bg-card: #ffffff;
+        --accent: #c92a2a;
+        --accent-hover: #e03131;
+        --accent-glow: rgba(201, 42, 42, 0.3);
+        --gold: #e67700;
+        --text-primary: #1a1a2e;
+        --text-secondary: #343a40;
+        --text-muted: #6c757d;
+        --text-footer: #495057;
+        --border: #dee2e6;
+        --border-light: #e9ecef;
+        --shadow: 0 8px 32px rgba(0,0,0,0.1);
+        --shadow-sm: 0 4px 16px rgba(0,0,0,0.08);
+      }
     }
 
-    h1, h2, h3, h4 {
-      font-family: Georgia, 'David Libre', 'Times New Roman', serif;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--charcoal);
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:system-ui,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+      background:var(--bg-primary);color:var(--text-primary);
+      line-height:1.6;min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+      transition:background var(--transition),color var(--transition);
+      font-size:17px;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit;cursor:pointer;border:none;background:none}
+    input,select{font-family:inherit;font-size:1rem}
+    img{max-width:100%;height:auto;display:block}
 
-    img { max-width: 100%; height: auto; display: block; }
-
-    .container {
-      width: 100%;
-      max-width: var(--container);
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .container{max-width:var(--container);margin:0 auto;padding:0 16px}
 
     /* Header */
-    .site-header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      background: rgba(250, 247, 242, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(123, 45, 62, 0.1);
-      transition: var(--transition);
-    }
-
-    .site-header.scrolled {
-      box-shadow: var(--shadow-soft);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-      gap: 16px;
-    }
-
-    .logo {
-      font-family: Georgia, 'David Libre', serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--burgundy);
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-
-    .logo span { color: var(--gold); }
-
-    .nav-menu {
-      display: none;
-      list-style: none;
-      gap: 32px;
-    }
-
-    .nav-menu a {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--charcoal-light);
-      padding: 8px 0;
-      position: relative;
-      transition: var(--transition);
-    }
-
-    .nav-menu a::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: var(--transition);
-    }
-
-    .nav-menu a:hover { color: var(--burgundy); }
-    .nav-menu a:hover::after { transform: scaleX(1); }
-
-    .nav-menu a.cta-nav {
-      background: var(--burgundy);
-      color: var(--white);
-      padding: 10px 24px;
-      border-radius: var(--radius);
-    }
-
-    .nav-menu a.cta-nav::after { display: none; }
-    .nav-menu a.cta-nav:hover { background: var(--burgundy-dark); color: var(--white); }
-
-    .menu-toggle {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      width: 28px;
-      height: 22px;
-      justify-content: center;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 8px;
-    }
-
-    .menu-toggle span {
-      display: block;
-      height: 2px;
-      background: var(--charcoal);
-      border-radius: 2px;
-      transition: var(--transition);
-    }
-
-    .menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-    .menu-toggle.active span:nth-child(2) { opacity: 0; }
-    .menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-
-    @media (min-width: 768px) {
-      .menu-toggle { display: none; }
-      .nav-menu { display: flex; }
-    }
-
-    /* Mobile Menu Overlay */
-    .mobile-menu {
-      position: fixed;
-      top: 0; right: -100%; width: 100%; max-width: 320px;
-      height: 100vh;
-      background: var(--white);
-      z-index: 1100;
-      padding: 100px 24px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      transition: right 0.35s ease;
-      box-shadow: var(--shadow-medium);
-    }
-
-    .mobile-menu.open { right: 0; }
-
-    .mobile-menu a {
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: var(--charcoal);
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(123, 45, 62, 0.1);
-    }
-
-    .mobile-menu a.cta-nav {
-      background: var(--burgundy);
-      color: var(--white);
-      text-align: center;
-      border-radius: var(--radius);
-      border: none;
-      margin-top: 8px;
-    }
-
-    .mobile-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(45, 45, 45, 0.5);
-      z-index: 1050;
-      opacity: 0;
-      visibility: hidden;
-      transition: var(--transition);
-    }
-
-    .mobile-overlay.open { opacity: 1; visibility: visible; }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: 72px;
-      background: linear-gradient(135deg, var(--cream) 0%, #f3efe8 100%);
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -50%; right: -20%;
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(201, 168, 107, 0.15) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -30%; left: -15%;
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(123, 45, 62, 0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(123, 45, 62, 0.1);
-      color: var(--burgundy);
-      padding: 10px 20px;
-      border-radius: 100px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 24px;
-      border: 1px solid rgba(123, 45, 62, 0.2);
-    }
-
-    .hero-badge svg { width: 16px; height: 16px; flex-shrink: 0; }
-
-    .hero h1 {
-      font-size: clamp(2.2rem, 6vw, 3.8rem);
-      line-height: 1.15;
-      margin-bottom: 20px;
-      color: var(--charcoal);
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--burgundy);
-    }
-
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--charcoal-light);
-      margin-bottom: 32px;
-      max-width: 540px;
-      line-height: 1.7;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 16px 32px;
-      border-radius: var(--radius);
-      font-size: 1rem;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: var(--transition);
-      min-height: 52px;
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      background: var(--burgundy);
-      color: var(--white);
-    }
-
-    .btn-primary:hover { background: var(--burgundy-dark); transform: translateY(-2px); box-shadow: var(--shadow-medium); }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--charcoal);
-      border: 2px solid var(--gold);
-    }
-
-    .btn-secondary:hover { background: var(--gold); color: var(--white); border-color: var(--gold); }
-
-    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      margin-top: 48px;
-      padding-top: 32px;
-      border-top: 1px solid rgba(123, 45, 62, 0.15);
-    }
-
-    .stat-item { text-align: right; }
-
-    .stat-number {
-      font-family: Georgia, 'David Libre', serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--burgundy);
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      color: var(--charcoal-light);
-      margin-top: 4px;
-    }
-
-    /* Section Common */
-    .section { padding: 100px 0; }
-
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 60px;
-    }
-
-    .section-tag {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      margin-bottom: 16px;
-    }
-
-    .section-header p {
-      font-size: 1.1rem;
-      color: var(--charcoal-light);
-      line-height: 1.7;
-    }
-
-    /* About */
-    .about { background: var(--white); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    @media (min-width: 900px) {
-      .about-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    .about-image {
-      position: relative;
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow-medium);
-      aspect-ratio: 4/3;
-    }
-
-    .about-image img { width: 100%; height: 100%; object-fit: cover; }
-
-    .about-image::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(123, 45, 62, 0.15) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
-    .about-text h3 {
-      font-size: 1.5rem;
-      margin-bottom: 20px;
-      color: var(--burgundy);
-    }
-
-    .about-text p {
-      color: var(--charcoal-light);
-      margin-bottom: 16px;
-      line-height: 1.8;
-    }
-
-    .about-features {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    .feature {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      flex: 1;
-      min-width: 160px;
-    }
-
-    .feature-icon {
-      width: 48px; height: 48px;
-      background: rgba(123, 45, 62, 0.1);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--burgundy);
-    }
-
-    .feature-icon svg { width: 22px; height: 22px; }
-
-    .feature-text h4 { font-size: 1rem; margin-bottom: 4px; }
-    .feature-text p { font-size: 0.85rem; color: var(--charcoal-light); margin: 0; }
-
-    /* Menu Highlights */
-    .menu { background: var(--cream); }
-
-    .menu-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 40px;
-    }
-
-    .tab-btn {
-      padding: 10px 24px;
-      background: var(--white);
-      border: 1px solid rgba(123, 45, 62, 0.15);
-      border-radius: 100px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--charcoal-light);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .tab-btn.active,
-    .tab-btn:hover {
-      background: var(--burgundy);
-      border-color: var(--burgundy);
-      color: var(--white);
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    @media (min-width: 600px) {
-      .menu-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (min-width: 1000px) {
-      .menu-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .menu-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-      transition: var(--transition);
-    }
-
-    .menu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-medium); }
-
-    .menu-card-image {
-      aspect-ratio: 16/10;
-      overflow: hidden;
-      background: #f0ebe3;
-    }
-
-    .menu-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-
-    .menu-card:hover .menu-card-image img { transform: scale(1.05); }
-
-    .menu-card-content { padding: 24px; }
-
-    .menu-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 12px;
-    }
-
-    .menu-card-title { font-size: 1.15rem; color: var(--charcoal); }
-
-    .menu-card-price {
-      font-family: Georgia, 'David Libre', serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--burgundy);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .menu-card-desc {
-      font-size: 0.9rem;
-      color: var(--charcoal-light);
-      line-height: 1.6;
-    }
-
-    .menu-cta { text-align: center; margin-top: 48px; }
-
-    /* Gallery */
-    .gallery { background: var(--white); }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 600px) {
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(2, 280px);
-      }
-      .gallery-item:first-child { grid-column: 1 / 3; grid-row: 1 / 2; }
-      .gallery-item:nth-child(4) { grid-column: 2 / 3; grid-row: 2 / 3; }
-    }
-
-    @media (min-width: 900px) {
-      .gallery-grid {
-        grid-template-columns: repeat(4, 1fr);
-        grid-template-rows: repeat(2, 300px);
-      }
-      .gallery-item:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
-      .gallery-item:nth-child(2) { grid-column: 3 / 4; grid-row: 1 / 2; }
-      .gallery-item:nth-child(3) { grid-column: 3 / 4; grid-row: 2 / 3; }
-      .gallery-item:nth-child(4) { grid-column: 4 / 5; grid-row: 1 / 2; }
-      .gallery-item:nth-child(5) { grid-column: 4 / 5; grid-row: 2 / 3; }
-    }
-
-    .gallery-item {
-      position: relative;
-      border-radius: var(--radius);
-      overflow: hidden;
-      aspect-ratio: 1;
-    }
-
-    .gallery-item.large { aspect-ratio: 2/1; }
-
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-
-    .gallery-item:hover img { transform: scale(1.1); }
-
-    .gallery-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 50%, rgba(45, 45, 45, 0.7) 100%);
-      display: flex;
-      align-items: flex-end;
-      padding: 24px;
-      opacity: 0;
-      transition: var(--transition);
-    }
-
-    .gallery-item:hover .gallery-overlay { opacity: 1; }
-
-    .gallery-overlay span {
-      color: var(--white);
-      font-size: 1.1rem;
-      font-weight: 500;
-    }
-
-    /* Testimonials */
-    .testimonials { background: var(--cream); }
-
-    .testimonials-slider {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    @media (min-width: 900px) {
-      .testimonials-slider { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .testimonial-card {
-      background: var(--white);
-      padding: 36px 28px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-soft);
-      transition: var(--transition);
-    }
-
-    .testimonial-card:hover { box-shadow: var(--shadow-medium); }
-
-    .testimonial-stars {
-      display: flex;
-      gap: 4px;
-      margin-bottom: 16px;
-      color: var(--gold);
-    }
-
-    .testimonial-stars svg { width: 18px; height: 18px; }
-
-    .testimonial-text {
-      font-size: 1rem;
-      line-height: 1.7;
-      color: var(--charcoal);
-      margin-bottom: 20px;
-      font-style: italic;
-    }
-
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .author-avatar {
-      width: 48px; height: 48px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--burgundy) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--white);
-      font-weight: 700;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-
-    .author-name { font-weight: 600; color: var(--charcoal); }
-    .author-role { font-size: 0.85rem; color: var(--charcoal-light); }
-
-    /* Reservation */
-    .reservation { background: var(--burgundy); color: var(--white); }
-
-    .reservation .section-tag { color: var(--gold-light); }
-    .reservation .section-header h2 { color: var(--white); }
-    .reservation .section-header p { color: rgba(255, 255, 255, 0.8); }
-
-    .reservation-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    @media (min-width: 900px) {
-      .reservation-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    .reservation-info h3 {
-      font-size: 1.5rem;
-      color: var(--white);
-      margin-bottom: 20px;
-    }
-
-    .reservation-info p {
-      color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 16px;
-      line-height: 1.8;
-    }
-
-    .contact-details {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .contact-icon {
-      width: 44px; height: 44px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--gold);
-    }
-
-    .contact-icon svg { width: 20px; height: 20px; }
-
-    .contact-text strong { display: block; font-size: 1rem; margin-bottom: 2px; }
-    .contact-text span { font-size: 0.9rem; color: rgba(255, 255, 255, 0.7); }
-
-    .reservation-form {
-      background: rgba(255, 255, 255, 0.05);
-      padding: 32px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 480px) {
-      .form-row { grid-template-columns: 1fr 1fr; }
-    }
-
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-
-    .form-group label {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--gold-light);
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 14px 16px;
-      font-size: 1rem;
-      font-family: inherit;
-      color: var(--charcoal);
-      transition: var(--transition);
-      min-height: 48px;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(201, 168, 107, 0.2);
-    }
-
-    .form-group textarea { min-height: 100px; resize: vertical; }
-
-    .form-submit { width: 100%; margin-top: 8px; }
-
-    .form-note {
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.5);
-      text-align: center;
-      margin-top: 16px;
-    }
+    header{position:sticky;top:0;z-index:100;background:var(--bg-secondary);border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;flex-wrap:wrap}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--accent);letter-spacing:-0.5px}
+    .logo svg{width:28px;height:28px}
+
+    .header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .search-box{position:relative;flex:1;max-width:360px;min-width:200px}
+    .search-box input{width:100%;padding:12px 16px 12px 48px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);transition:var(--transition);font-size:16px}
+    .search-box input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+    .search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--text-muted);pointer-events:none}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:var(--radius-sm);font-weight:600;font-size:0.95rem;transition:var(--transition);white-space:nowrap;min-height:44px;min-width:44px}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-primary:hover{background:var(--accent-hover);box-shadow:0 4px 16px var(--accent-glow);transform:translateY(-1px)}
+    .btn-secondary{background:var(--bg-tertiary);color:var(--text-primary);border:1px solid var(--border)}
+    .btn-secondary:hover{background:var(--bg-card);border-color:var(--border-light)}
+    .btn-ghost{color:var(--text-secondary);min-width:44px}
+    .btn-ghost:hover{color:var(--text-primary);background:var(--bg-tertiary)}
+    .btn svg{width:20px;height:20px;flex-shrink:0}
+
+    /* Hero Section */
+    .hero{padding:48px 16px;text-align:center;background:linear-gradient(180deg,var(--bg-secondary) 0%,var(--bg-primary) 100%);border-bottom:1px solid var(--border);min-height:min(88vh, 760px);display:flex;align-items:center;justify-content:center}
+    .hero-content{max-width:800px}
+    .hero h1{font-size:clamp(2.5rem,7vw,3.5rem);font-weight:800;color:var(--accent);margin-bottom:16px;letter-spacing:-0.5px;line-height:1.2}
+    .hero p{font-size:clamp(1.1rem,2.5vw,1.25rem);color:var(--text-secondary);max-width:600px;margin:0 auto 24px;line-height:1.7}
+    .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+    /* Main Layout */
+    main{display:grid;grid-template-columns:1fr;gap:20px;padding:20px 16px}
+    @media(min-width:1024px){main{grid-template-columns:var(--sidebar-width) 1fr;align-items:start}}
+
+    /* Sidebar */
+    .sidebar{position:sticky;top:140px;height:fit-content;max-height:calc(100vh - 160px);overflow-y:auto;padding:0 8px 0 0}
+    .sidebar::-webkit-scrollbar{width:6px}
+    .sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+    .section-title{display:flex;align-items:center;justify-content:space-between;font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:16px;padding:0 4px}
+    .section-title .count{font-size:0.85rem;background:var(--bg-tertiary);padding:4px 10px;border-radius:100px;color:var(--text-secondary);font-weight:600;min-height:28px;display:flex;align-items:center}
+
+    .channel-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .channel-item{display:flex;align-items:center;gap:12px;padding:14px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);transition:var(--transition);cursor:pointer;position:relative}
+    .channel-item:hover{border-color:var(--accent);transform:translateX(-4px);box-shadow:var(--shadow-sm)}
+    .channel-item.active{border-color:var(--accent);background:rgba(230,57,70,0.12);box-shadow:0 0 0 1px var(--accent)}
+    .channel-item.playing::before{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--accent);border-radius:0 var(--radius) var(--radius) 0}
+
+    .channel-avatar{width:48px;height:48px;border-radius:var(--radius-sm);background:var(--bg-tertiary);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;border:1px solid var(--border)}
+    .channel-avatar img{width:100%;height:100%;object-fit:cover}
+    .channel-avatar svg{width:24px;height:24px;color:var(--text-muted)}
+
+    .channel-info{flex:1;min-width:0;text-align:right}
+    .channel-name{font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-primary)}
+    .channel-meta{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:0.85rem;color:var(--text-muted);flex-wrap:wrap}
+    .status-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font-size:0.85rem;font-weight:700;min-height:28px}
+    .status-badge.live{background:rgba(46,204,113,0.15);color:var(--success)}
+    .status-badge.http{background:rgba(243,156,18,0.15);color:var(--warning)}
+    .status-badge.iframe{background:rgba(230,57,70,0.15);color:var(--accent)}
+    .status-badge.unavailable{background:rgba(231,76,60,0.15);color:var(--error)}
+    .category-tag{background:var(--bg-tertiary);padding:4px 10px;border-radius:100px;color:var(--text-secondary);font-size:0.85rem;font-weight:500;min-height:28px;display:inline-flex;align-items:center}
+
+    .channel-fav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:var(--transition);flex-shrink:0}
+    .channel-fav:hover{background:var(--bg-tertiary);color:var(--gold)}
+    .channel-fav.active{color:var(--gold)}
+    .channel-fav svg{width:20px;height:20px}
+
+    .empty-state{text-align:center;padding:40px 20px;color:var(--text-muted)}
+    .empty-state svg{width:48px;height:48px;margin-bottom:12px;opacity:0.5}
+    .empty-state p{font-size:1rem}
+
+    /* Player Area */
+    .player-area{display:flex;flex-direction:column;gap:16px}
+    .player-wrapper{position:relative;background:#000;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;min-height:300px;box-shadow:var(--shadow)}
+    .player-wrapper video{width:100%;height:100%;object-fit:contain;background:#000}
+    .player-wrapper iframe{width:100%;height:100%;border:none;background:#000}
+
+    .player-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--text-secondary);text-align:center;padding:24px}
+    .player-placeholder svg{width:80px;height:80px;opacity:0.4;color:var(--text-muted)}
+    .player-placeholder h3{font-size:1.25rem;color:var(--text-primary);font-weight:600}
+    .player-placeholder p{font-size:1rem;max-width:360px;color:var(--text-secondary)}
+
+    .player-error{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,0.9);color:var(--text-primary);text-align:center;padding:24px;z-index:10}
+    .player-error svg{width:56px;height:56px;color:var(--error)}
+    .player-error h3{font-size:1.15rem;font-weight:600}
+    .player-error p{color:var(--text-secondary);max-width:360px;font-size:0.95rem}
+    .player-error .btn{margin-top:8px}
+
+    .loading-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);z-index:5}
+    .spinner{width:48px;height:48px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .player-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);flex-wrap:wrap}
+    .control-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .control-btn{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);background:var(--bg-tertiary);transition:var(--transition)}
+    .control-btn:hover{background:var(--accent);color:#fff}
+    .control-btn.active{background:var(--accent);color:#fff}
+    .control-btn svg{width:22px;height:22px}
+    .volume-slider{width:120px;height:4px;-webkit-appearance:none;appearance:none;background:var(--border);border-radius:2px;outline:none;cursor:pointer;min-height:44px}
+    .volume-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;box-shadow:0 2px 6px var(--accent-glow)}
+    .time-display{font-variant-numeric:tabular-nums;font-size:0.9rem;color:var(--text-secondary);min-width:110px;text-align:center}
+    .fullscreen-btn{margin-left:auto}
+
+    .now-playing{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);flex-wrap:wrap}
+    .now-playing-info{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+    .now-playing-avatar{width:44px;height:44px;border-radius:var(--radius-sm);background:var(--bg-tertiary);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;border:1px solid var(--border)}
+    .now-playing-avatar img{width:100%;height:100%;object-fit:cover}
+    .now-playing-avatar svg{width:20px;height:20px;color:var(--text-muted)}
+    .now-playing-text{display:flex;flex-direction:column;min-width:0}
+    .now-playing-name{font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .now-playing-meta{font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .live-indicator{display:inline-flex;align-items:center;gap:4px;color:var(--success);font-size:0.85rem;font-weight:700}
+    .live-indicator::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--success);animation:pulse 1.5s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+    /* Mini Player (Mobile) */
+    .mini-player{display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--bg-card);border-top:1px solid var(--border);box-shadow:0 -4px 24px rgba(0,0,0,0.3);padding:12px 16px;transform:translateY(100%);transition:transform 0.3s ease}
+    .mini-player.open{transform:translateY(0)}
+    .mini-player-content{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1000px;margin:0 auto}
+    .mini-player-info{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+    .mini-player-avatar{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--bg-tertiary);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;border:1px solid var(--border)}
+    .mini-player-avatar img{width:100%;height:100%;object-fit:cover}
+    .mini-player-text{display:flex;flex-direction:column;min-width:0}
+    .mini-player-name{font-weight:600;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mini-player-meta{font-size:0.75rem;color:var(--text-muted)}
+    .mini-player-controls{display:flex;align-items:center;gap:8px}
+    .mini-player-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);background:var(--bg-tertiary);transition:var(--transition)}
+    .mini-player-btn:hover{background:var(--accent);color:#fff}
+    .mini-player-btn svg{width:18px;height:18px}
+
+    @media(max-width:768px){
+      .mini-player.open{display:block}
+      .player-controls{display:none}
+    }
+
+    /* Tabs */
+    .tabs{display:flex;gap:4px;background:var(--bg-tertiary);padding:4px;border-radius:var(--radius);margin-bottom:16px;overflow-x:auto}
+    .tab{padding:12px 18px;border-radius:var(--radius-sm);font-weight:600;font-size:0.9rem;color:var(--text-secondary);white-space:nowrap;transition:var(--transition);min-height:44px}
+    .tab.active{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+    .tab:hover:not(.active){color:var(--text-primary);background:var(--bg-card)}
 
     /* Footer */
-    .footer { background: var(--charcoal); color: var(--white); padding: 80px 0 32px; }
+    footer{margin-top:40px;padding:32px 16px;border-top:1px solid var(--border);background:var(--bg-secondary)}
+    .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:var(--container);margin:0 auto}
+    .footer-col h4{font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:16px}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+    .footer-links a{display:block;color:var(--text-footer);font-size:0.95rem;transition:var(--transition);padding:8px 0;min-height:44px}
+    .footer-links a:hover{color:var(--accent)}
+    .disclaimer{text-align:center;margin-top:24px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-muted);font-size:0.9rem;line-height:1.7}
 
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 40px;
-      margin-bottom: 48px;
-    }
-
-    @media (min-width: 600px) {
-      .footer-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (min-width: 1000px) {
-      .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
-    }
-
-    .footer-brand .logo { color: var(--white); margin-bottom: 16px; }
-    .footer-brand p { color: rgba(255, 255, 255, 0.6); line-height: 1.7; max-width: 300px; }
-
-    .footer-column h4 {
-      font-size: 1rem;
-      color: var(--gold);
-      margin-bottom: 20px;
-      font-family: Georgia, 'David Libre', serif;
-    }
-
-    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-
-    .footer-links a { color: rgba(255, 255, 255, 0.7); transition: var(--transition); }
-    .footer-links a:hover { color: var(--gold); }
-
-    .social-links { display: flex; gap: 12px; margin-top: 20px; }
-
-    .social-link {
-      width: 40px; height: 40px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--white);
-      transition: var(--transition);
-    }
-
-    .social-link:hover { background: var(--gold); color: var(--charcoal); }
-
-    .social-link svg { width: 18px; height: 18px; }
-
-    .footer-bottom {
-      padding-top: 32px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      text-align: center;
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 0.85rem;
-    }
-
-    .footer-bottom-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
-
-    .footer-bottom-links a { color: rgba(255, 255, 255, 0.5); transition: var(--transition); }
-    .footer-bottom-links a:hover { color: var(--gold); }
+    /* Toast */
+    .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--bg-card);color:var(--text-primary);padding:12px 24px;border-radius:var(--radius);box-shadow:var(--shadow);z-index:300;animation:fadeIn 0.3s ease;font-size:0.95rem}
 
     /* Accessibility */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    }
+    @media(prefers-reduced-motion:reduce){*, *::before, *::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    /* Animations - only transform, opacity, color */
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .channel-item{animation:fadeIn 0.3s ease backwards}
+    .channel-item:nth-child(1){animation-delay:0.02s}
+    .channel-item:nth-child(2){animation-delay:0.04s}
+    .channel-item:nth-child(3){animation-delay:0.06s}
+    .channel-item:nth-child(4){animation-delay:0.08s}
+    .channel-item:nth-child(5){animation-delay:0.1s}
+    .channel-item:nth-child(6){animation-delay:0.12s}
+    .channel-item:nth-child(7){animation-delay:0.14s}
+    .channel-item:nth-child(8){animation-delay:0.16s}
+    .channel-item:nth-child(9){animation-delay:0.18s}
+    .channel-item:nth-child(10){animation-delay:0.2s}
+    .channel-item:nth-child(11){animation-delay:0.22s}
+    .channel-item:nth-child(12){animation-delay:0.24s}
+    .channel-item:nth-child(13){animation-delay:0.26s}
+    .channel-item:nth-child(14){animation-delay:0.28s}
+    .channel-item:nth-child(15){animation-delay:0.3s}
 
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    /* Limit transitions to transform, opacity, color only */
+    .channel-item,.btn,.control-btn,.tab,.channel-fav,.mini-player-btn,.tab,.search-box input,.volume-slider{
+      transition:transform var(--transition),opacity var(--transition),color var(--transition),background-color var(--transition),border-color var(--transition),box-shadow var(--transition);
     }
   </style>
 </head>
 <body>
   <!-- Header -->
-  <header class="site-header" role="banner">
+  <header role="banner">
     <div class="container header-inner">
-      <a href="#" class="logo" aria-label="מסעדת אלמא - דף הבית">אלמ<span>ה</span></a>
+      <a href="#" class="logo" aria-label="שידורים חיים ישראליים - דף הבית">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        <span>שידורים חיים</span>
+      </a>
 
-      <nav class="nav-menu" role="navigation" aria-label="תפריט ראשי">
-        <a href="#about">סיפורנו</a>
-        <a href="#menu">תפריט</a>
-        <a href="#gallery">גלריה</a>
-        <a href="#testimonials">ביקורות</a>
-        <a href="#reservation" class="cta-nav">הזמנת שולחן</a>
-      </nav>
+      <div class="search-box" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="searchInput" placeholder="חפש ערוץ..." aria-label="חפש ערוץ" autocomplete="off">
+      </div>
 
-      <button class="menu-toggle" aria-label="פתח תפריט" aria-expanded="false" aria-controls="mobile-menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="themeToggle" aria-label="החלף מצב כהה/בהיר" title="מצב כהה/בהיר">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
-
-    <div class="mobile-overlay" aria-hidden="true"></div>
-    <nav class="mobile-menu" id="mobile-menu" role="navigation" aria-label="תפריט נייד">
-      <a href="#about">סיפורנו</a>
-      <a href="#menu">תפריט</a>
-      <a href="#gallery">גלריה</a>
-      <a href="#testimonials">ביקורות</a>
-      <a href="#reservation" class="cta-nav">הזמנת שולחן</a>
-    </nav>
   </header>
 
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="container">
       <div class="hero-content">
-        <div class="hero-badge" aria-label="כשרות">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          כשר בהשגחת הרבנות תל אביב
-        </div>
-        <h1 id="hero-title">חוויה קולינרית <em>ים תיכונית</em> בלב תל אביב</h1>
-        <p>מסעדת אלמא מזמינה אתכם למסע טעמים אותנטי עם תפריט עונתי, חומרי גלם מקומיים טריים, ואווירה חמה שמרגישה כמו בית.</p>
+        <h1 id="hero-title">שידורים חיים <span>ישראליים</span></h1>
+        <p>ערוצי טלוויזיה ורדיו בשידור חי — נגן מתקדם, מועדפים, חיפוש ושמירת מצב. מקורות: iptv-org, Free-TV, AutoM3U.</p>
         <div class="hero-actions">
-          <a href="#reservation" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            הזמן שולחן עכשיו
-          </a>
-          <a href="#menu" class="btn btn-secondary">צפה בתפריט</a>
-        </div>
-        <div class="hero-stats" role="list" aria-label="נתונים על המסעדה">
-          <div class="stat-item" role="listitem">
-            <div class="stat-number">12+</div>
-            <div class="stat-label">שנות ניסיון</div>
-          </div>
-          <div class="stat-item" role="listitem">
-            <div class="stat-number">50+</div>
-            <div class="stat-label">מנות בתפריט</div>
-          </div>
-          <div class="stat-item" role="listitem">
-            <div class="stat-number">4.8</div>
-            <div class="stat-label">דירוג גוגל</div>
-          </div>
-          <div class="stat-item" role="listitem">
-            <div class="stat-number">200</div>
-            <div class="stat-label">מקומות ישיבה</div>
-          </div>
+          <button class="btn btn-primary" id="heroCta" aria-label="התחל לצפות בערוץ הראשון">התחל לצפות</button>
+          <button class="btn btn-secondary" id="heroCtaFav" aria-label="צפה במועדפים">המועדפים שלי</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section id="about" class="section about" aria-labelledby="about-title">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">הסיפור שלנו</span>
-        <h2 id="about-title">מסורת, תשוקה וחדשנות בצלחת אחת</h2>
-        <p>מאז 2012, מסעדת אלמא מביאה לשולחן את מיטב המטבח הים תיכוני עם פרשנות מודרנית וכבוד עמוק לחומרי הגלם.</p>
+  <!-- Main -->
+  <main class="container" role="main">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="רשימת ערוצים">
+      <div class="tabs" role="tablist" aria-label="סינון לפי קטגוריה">
+        <button class="tab active" role="tab" aria-selected="true" data-filter="all">הכל</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="tv">טלוויזיה</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="radio">רדיו</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="favorites">מועדפים</button>
       </div>
-      <div class="about-grid">
-        <div class="about-image">
-          <!-- Placeholder SVG for restaurant interior -->
-          <svg viewBox="0 0 800 600" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-            <rect width="800" height="600" fill="#f0ebe3"/>
-            <rect x="100" y="150" width="600" height="350" rx="8" fill="url(#grad1)"/>
-            <defs>
-              <linearGradient id="grad1" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#e8d5a8" stop-opacity="0.3"/>
-                <stop offset="100%" stop-color="#7b2d3e" stop-opacity="0.15"/>
-              </linearGradient>
-            </defs>
-            <circle cx="200" cy="250" r="60" fill="#c9a86b" opacity="0.2"/>
-            <circle cx="600" cy="400" r="80" fill="#7b2d3e" opacity="0.1"/>
-            <text x="400" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#7b2d3e" opacity="0.4">אלמא</text>
-            <text x="400" y="360" text-anchor="middle" font-family="system-ui" font-size="14" fill="#7b2d3e" opacity="0.3">תמונת אווירה של המסעדה</text>
+
+      <div class="section-title">
+        <span>ערוצים זמינים</span>
+        <span class="count" id="channelCount">0</span>
+      </div>
+
+      <ul class="channel-list" id="channelList" role="listbox" aria-label="רשימת ערוצים">
+        <!-- Populated by JS -->
+      </ul>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <p>לא נמצאו ערוצים תואמים</p>
+      </div>
+    </aside>
+
+    <!-- Player Area -->
+    <section class="player-area" aria-label="נגן שידור חי">
+      <div class="player-wrapper" id="playerWrapper">
+        <div class="player-placeholder" id="playerPlaceholder" role="status" aria-live="polite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
           </svg>
+          <h3>בחר ערוץ מהרשימה</h3>
+          <p>לחץ על ערוץ כלשהו בסרגל הצד כדי להתחיל לצפות או להאזין בשידור חי</p>
         </div>
-        <div class="about-text">
-          <h3>מטבח שמספר סיפור</h3>
-          <p>השף והבעלים, אורי לוי, גדל במטבח של סבתא ביפו העתיקה. שם למד שהסוד לאוכל טוב אינו בטכניקות מורכבות, אלא בחומרי גלם מעולים, סבלנות ואהבה.</p>
-          <p>היום, אחרי שנים של עבודה במסעדות מובילות באירופה, הוא חזר הביתה כדי ליצור מקום שבו המסורת פוגשת חדשנות — בלי לוותר על הנשמה.</p>
-          <div class="about-features">
-            <div class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-              </div>
-              <div class="feature-text">
-                <h4>חומרי גלם מקומיים</h4>
-                <p>ירקות, דגים ובשר מספקים ישראלים בלבד</p>
-              </div>
-            </div>
-            <div class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              </div>
-              <div class="feature-text">
-                <h4>תפריט עונתי</h4>
-                <p>מתעדכן 4 פעמים בשנה לפי עונות השנה</p>
-              </div>
-            </div>
-            <div class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </div>
-              <div class="feature-text">
-                <h4>אהבה בכל מנה</h4>
-                <p>בישול ביתי עם טכניקות מקצועיות</p>
-              </div>
-            </div>
-          </div>
+
+        <video id="videoPlayer" playsinline controls preload="metadata" hidden aria-label="נגן וידאו חי"></video>
+        <iframe id="iframePlayer" hidden title="שידור חי" allow="autoplay; encrypted-media" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+        <div class="loading-overlay" id="loadingOverlay" hidden aria-hidden="true">
+          <div class="spinner" aria-hidden="true"></div>
+        </div>
+
+        <div class="player-error" id="playerError" hidden role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15.9 9.9l-6.6 6.6M9.3 9.3l6.6 6.6"/></svg>
+          <h3 id="errorTitle">לא ניתן לטעון את השידור</h3>
+          <p id="errorMessage">נסה ערוץ אחר או פתח באתר הרשמי</p>
+          <a id="officialLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">פתח באתר הרשמי</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Menu Highlights -->
-  <section id="menu" class="section menu" aria-labelledby="menu-title">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">התפריט שלנו</span>
-        <h2 id="menu-title">טעמים שמדברים בעד עצמם</h2>
-        <p>מבחר מנות דגל שמייצגות את הפילוסופיה שלנו — פשטות מוקפדת, חומרי גלם מעולים, והרבה נשמה.</p>
-      </div>
-
-      <div class="menu-tabs" role="tablist" aria-label="קטגוריות תפריט">
-        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-starters" id="tab-starters">ראשונות</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-mains" id="tab-mains">עיקריות</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-desserts" id="tab-desserts">קינוחים</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-drinks" id="tab-drinks">שתייה</button>
-      </div>
-
-      <div class="menu-grid" role="tabpanel" id="panel-starters" aria-labelledby="tab-starters">
-        <article class="menu-card">
-          <div class="menu-card-image">
-            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-              <rect width="400" height="250" fill="#f0ebe3"/>
-              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
-              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
-              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">קרפצ'יו סלק</text>
-            </svg>
-          </div>
-          <div class="menu-card-content">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title">קרפצ'יו סלק צלוי</h3>
-              <span class="menu-card-price">48 ₪</span>
-            </div>
-            <p class="menu-card-desc">פרוסות דקיקות של סלק צלוי, גבינת עזים רכה, אגוזי מלך קלויים, רוקט וויניגרט רימונים</p>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card-image">
-            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-              <rect width="400" height="250" fill="#f0ebe3"/>
-              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
-              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
-              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">חומוס מסבחה</text>
-            </svg>
-          </div>
-          <div class="menu-card-content">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title">חומוס מסבחה ביתי</h3>
-              <span class="menu-card-price">42 ₪</span>
-            </div>
-            <p class="menu-card-desc">גרגירי חומוס חמים בטחינה גולמית, שמן זית, פטרוזיליה, פפריקה מעושנת, מוגש עם פיתות טריות</p>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card-image">
-            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-              <rect width="400" height="250" fill="#f0ebe3"/>
-              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
-              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
-              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">סלט עגבניות</text>
-            </svg>
-          </div>
-          <div class="menu-card-content">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title">סלט עגבניות שרי צבעוניות</h3>
-              <span class="menu-card-price">52 ₪</span>
-            </div>
-            <p class="menu-card-desc">עגבניות שרי במגוון צבעים, בצל סגול, זיתי קלמטה, גבינת פטה, בזיליקום ושמן זית כתית מעולה</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="menu-grid" role="tabpanel" id="panel-mains" aria-labelledby="tab-mains" hidden>
-        <article class="menu-card">
-          <div class="menu-card-image">
-            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-              <rect width="400" height="250" fill="#f0ebe3"/>
-              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
-              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
-              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">דג שלם</text>
-            </svg>
-          </div>
-          <div class="menu-card-content">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title">דג ים שלם צלוי</h3>
-              <span class="menu-card-price">145 ₪</span>
-            </div>
-            <p class="menu-card-desc">דג טרי מהים התיכון, עשבי תיבול, לימון כבוש, שמן זית, מוגש עם תפוחי אדמה מדורה וסלט עשבים</p>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card-image">
-            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-              <rect width="400" height="250" fill="#f0ebe3"/>
-              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
-              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
-              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">צלעות טלה</text>
-            </svg>
-          </div>
-          <div class="menu-card-content">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title">צלעות טלה על הגריל</h3>
-              <span class="menu-card-price">168 ₪</span>
-            </div>
-            <p class="menu-card-desc">צלעות טלה צעיר, מרינדת רוזמרין ושום, ירקות שורש צלויים, רוטב יין אדום ורימונים</p>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card-image">
-            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-              <rect width="400" height="250" fill="#f0ebe3"/>
-              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
-              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
-              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">ריזוטו פטריות</text>
-            </svg>
-          </div>
-          <div class="menu-card-content">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title">ריזוטו פטריות יער</h3>
-              <span class="menu-card-price">98 ₪</span>
-            </div>
-            <p class="menu-card-desc">אורז ארבוריו, פטריות שיטאקי ופורטובלו, יין לבן, פרמזן מיושן, כמהין ושמן עירית</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="menu-grid" role="tabpanel" id="panel-desserts" aria-labelledby="tab-desserts" hidden>
-        <article class="menu-card">
-          <div class="menu-card-image">
-            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-              <rect width="400" height="250" fill="#f0ebe3"/>
-              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
-              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
-              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">מלבי</text>
-            </svg>
-          </div>
-          <div class="menu-card-content">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title">מלבי מסורתי</h3>
-              <span class="menu-card-price">38 ₪</span>
-            </div>
-            <p class="menu-card-desc">קרם חלב וסחלב, סירופ ורדים, פיסטוקים קלויים, קוקוס קלוי ופירות יער טריים</p>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card-image">
-            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-              <rect width="400" height="250" fill="#f0ebe3"/>
-              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
-              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
-              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">טארט שוקולד</text>
-            </svg>
-          </div>
-          <div class="menu-card-content">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title">טארט שוקולד מריר 70%</h3>
-              <span class="menu-card-price">44 ₪</span>
-            </div>
-            <p class="menu-card-desc">בצק פריך שקדים, גנאש שוקולד ולרונה, מלח ים אטלנטי, גלידת וניל בורבון</p>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card-image">
-            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-              <rect width="400" height="250" fill="#f0ebe3"/>
-              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
-              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
-              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">כנאפה</text>
-            </svg>
-          </div>
-          <div class="menu-card-content">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title">כנאפה גבינת עזים</h3>
-              <span class="menu-card-price">46 ₪</span>
-            </div>
-            <p class="menu-card-desc">שערות קדאיף פריכות, גבינת עזים רכה, סירופ מי ורדים, פיסטוק חלבי וגלידת מסטיקא</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="menu-grid" role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" hidden>
-        <article class="menu-card">
-          <div class="menu-card-image">
-            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-              <rect width="400" height="250" fill="#f0ebe3"/>
-              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
-              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
-              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">יין אדום</text>
-            </svg>
-          </div>
-          <div class="menu-card-content">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title">יין אדום - כרמל סינגל ויניארד</h3>
-              <span class="menu-card-price">180 ₪ / 42 ₪ לכוס</span>
-            </div>
-            <p class="menu-card-desc">קברנה סוביניון, הרי יהודה, גוף מלא, ארומות פרי שחור ותבלינים</p>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card-image">
-            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-              <rect width="400" height="250" fill="#f0ebe3"/>
-              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
-              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
-              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">קוקטייל הבית</text>
-            </svg>
-          </div>
-          <div class="menu-card-content">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title">קוקטייל "אלמא"</h3>
-              <span class="menu-card-price">52 ₪</span>
-            </div>
-            <p class="menu-card-desc">ערק איכותי, מיץ רימונים טרי, לימון, סירופ ורדים, מי ורדים, נענע</p>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card-image">
-            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-              <rect width="400" height="250" fill="#f0ebe3"/>
-              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
-              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
-              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">לימונענע</text>
-            </svg>
-          </div>
-          <div class="menu-card-content">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title">לימונענע גרוסה</h3>
-              <span class="menu-card-price">24 ₪</span>
-            </div>
-            <p class="menu-card-desc">לימונים טריים, נענע מהגינה, סוכר קנים, מים מינרליים</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="menu-cta">
-        <a href="#reservation" class="btn btn-primary">הזמן שולחן וטעם את הכל</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gallery -->
-  <section id="gallery" class="section gallery" aria-labelledby="gallery-title">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">גלריה</span>
-        <h2 id="gallery-title">אווירה שמרגישים בעיניים</h2>
-        <p>הצצה לחלל המסעדה, למנות ולחוויה שמחכה לכם אצלנו.</p>
-      </div>
-      <div class="gallery-grid" role="list">
-        <figure class="gallery-item large" role="listitem">
-          <svg viewBox="0 0 800 400" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-            <rect width="800" height="400" fill="#f0ebe3"/>
-            <rect x="100" y="80" width="600" height="240" rx="8" fill="url(#grad2)"/>
-            <defs><linearGradient id="grad2" x1="0" y1="0" x2="800" y2="400" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#e8d5a8" stop-opacity="0.4"/><stop offset="100%" stop-color="#7b2d3e" stop-opacity="0.2"/></linearGradient></defs>
-            <text x="400" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#7b2d3e" opacity="0.5">חלל המסעדה</text>
-          </svg>
-          <figcaption class="gallery-overlay"><span>חלל המסעדה הראשי</span></figcaption>
-        </figure>
-        <figure class="gallery-item" role="listitem">
-          <svg viewBox="0 0 400 400" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-            <rect width="400" height="400" fill="#f0ebe3"/>
-            <circle cx="200" cy="200" r="100" fill="#c9a86b" opacity="0.3"/>
-            <circle cx="200" cy="200" r="70" fill="#7b2d3e" opacity="0.2"/>
-            <text x="200" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#7b2d3e" opacity="0.5">בר יין</text>
-          </svg>
-          <figcaption class="gallery-overlay"><span>בר היין והקוקטיילים</span></figcaption>
-        </figure>
-        <figure class="gallery-item" role="listitem">
-          <svg viewBox="0 0 400 400" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-            <rect width="400" height="400" fill="#f0ebe3"/>
-            <circle cx="200" cy="200" r="100" fill="#c9a86b" opacity="0.3"/>
-            <circle cx="200" cy="200" r="70" fill="#7b2d3e" opacity="0.2"/>
-            <text x="200" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#7b2d3e" opacity="0.5">מרפסת</text>
-          </svg>
-          <figcaption class="gallery-overlay"><span>מרפסת מקורה ומחוממת</span></figcaption>
-        </figure>
-        <figure class="gallery-item" role="listitem">
-          <svg viewBox="0 0 400 400" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-            <rect width="400" height="400" fill="#f0ebe3"/>
-            <circle cx="200" cy="200" r="100" fill="#c9a86b" opacity="0.3"/>
-            <circle cx="200" cy="200" r="70" fill="#7b2d3e" opacity="0.2"/>
-            <text x="200" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#7b2d3e" opacity="0.5">מטבח פתוח</text>
-          </svg>
-          <figcaption class="gallery-overlay"><span>מטבח פתוח - הצגה חיה</span></figcaption>
-        </figure>
-        <figure class="gallery-item" role="listitem">
-          <svg viewBox="0 0 400 400" fill="none" aria-hidden="true" style="width:100%;height:100%;">
-            <rect width="400" height="400" fill="#f0ebe3"/>
-            <circle cx="200" cy="200" r="100" fill="#c9a86b" opacity="0.3"/>
-            <circle cx="200" cy="200" r="70" fill="#7b2d3e" opacity="0.2"/>
-            <text x="200" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#7b2d3e" opacity="0.5">חדר פרטי</text>
-          </svg>
-          <figcaption class="gallery-overlay"><span>חדר פרטי לאירועים</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials -->
-  <section id="testimonials" class="section testimonials" aria-labelledby="testimonials-title">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">מה אומרים עלינו</span>
-        <h2 id="testimonials-title">אורחים שחזרו לספר</h2>
-        <p>ביקורות אמיתיות מאורחים שביקרו אצלנו ונהנו מחוויה מלאה.</p>
-      </div>
-      <div class="testimonials-slider" role="list">
-        <article class="testimonial-card" role="listitem">
-          <div class="testimonial-stars" aria-label="דירוג 5 כוכבים">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="testimonial-text">"אחת המסעדות הטובות בתל אביב. האוכל מדויק, השירות חם ומקצועי, והאווירה פשוט מושלמת. הקרפצ'יו סלק והדג השלם הם חובה!"</p>
-          <div class="testimonial-author">
-            <div class="author-avatar" aria-hidden="true">מ״כ</div>
-            <div>
-              <div class="author-name">מיכל כהן</div>
-              <div class="author-role">ביקרה באוקטובר 2024</div>
-            </div>
-          </div>
-        </article>
-
-        <article class="testimonial-card" role="listitem">
-          <div class="testimonial-stars" aria-label="דירוג 5 כוכבים">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="testimonial-text">"חגגנו יום הולדת 40 לבעלי בחדר הפרטי. הצוות דאג לכל פרט, התפריט הותאם אישית, והיין היה מצוין. חוויה בלתי נשכחת."</p>
-          <div class="testimonial-author">
-            <div class="author-avatar" aria-hidden="true">ד״ל</div>
-            <div>
-              <div class="author-name">דוד לוי</div>
-              <div class="author-role">ביקר בספטמבר 2024</div>
-            </div>
-          </div>
-        </article>
-
-        <article class="testimonial-card" role="listitem">
-          <div class="testimonial-stars" aria-label="דירוג 5 כוכבים">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="testimonial-text">"המלבי הכי טוב שאכלתי בארץ — ואני אוכל מלבי בכל מקום. הקוקטייל 'אלמא' גאוני. מקום שחוזרים אליו שוב ושוב."</p>
-          <div class="testimonial-author">
-            <div class="author-avatar" aria-hidden="true">ש״ר</div>
-            <div>
-              <div class="author-name">שרה רוזן</div>
-              <div class="author-role">ביקרה בנובמבר 2024</div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Reservation -->
-  <section id="reservation" class="section reservation" aria-labelledby="reservation-title">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">הזמנת שולחן</span>
-        <h2 id="reservation-title">שמור מקום לחוויה הבאה שלך</h2>
-        <p>הזמינו שולחן בקלות ובמהירות. הצוות שלנו יחזור אליכם לאישור תוך דקות ספורות.</p>
-      </div>
-      <div class="reservation-grid">
-        <div class="reservation-info">
-          <h3>מעדיפים לדבר איתנו?</h3>
-          <p>אנחנו זמינים בטלפון לכל שאלה, בקשה מיוחדת או אירוע פרטי. נשמח לעזור לכם לתכנן את הערב המושלם.</p>
-          <div class="contact-details">
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </div>
-              <div class="contact-text">
-                <strong>טלפון להזמנות</strong>
-                <span>03-555-0123</span>
-              </div>
-            </div>
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              </div>
-              <div class="contact-text">
-                <strong>שעות פעילות</strong>
-                <span>א׳-ה׳ 12:00-23:00 | ו׳ 12:00-16:00 | ש׳ 19:00-23:00</span>
-              </div>
-            </div>
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              </div>
-              <div class="contact-text">
-                <strong>כתובת</strong>
-                <span>רחוב דיזנגוף 123, תל אביב (פינת פרישמן)</span>
-              </div>
-            </div>
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6L12 13L2 6"/></svg>
-              </div>
-              <div class="contact-text">
-                <strong>אימייל</strong>
-                <span>reservations@alma-tlv.co.il</span>
-              </div>
+      <div class="now-playing" id="nowPlaying" hidden>
+        <div class="now-playing-info">
+          <div class="now-playing-avatar" id="nowPlayingAvatar"></div>
+          <div class="now-playing-text">
+            <div class="now-playing-name" id="nowPlayingName"></div>
+            <div class="now-playing-meta">
+              <span class="live-indicator" id="liveIndicator">חי</span>
+              <span id="nowPlayingCategory"></span>
+              <span id="nowPlayingStatus"></span>
             </div>
           </div>
         </div>
-        <form class="reservation-form" action="#" method="POST" aria-label="טופס הזמנת שולחן">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">שם מלא *</label>
-              <input type="text" id="name" name="name" required autocomplete="name" placeholder="ישראל ישראלי">
-            </div>
-            <div class="form-group">
-              <label for="phone">טלפון *</label>
-              <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="050-1234567">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">אימייל</label>
-              <input type="email" id="email" name="email" autocomplete="email" placeholder="email@example.com">
-            </div>
-            <div class="form-group">
-              <label for="guests">מספר סועדים *</label>
-              <select id="guests" name="guests" required>
-                <option value="">בחר מספר</option>
-                <option value="1">1 סועד</option>
-                <option value="2" selected>2 סועדים</option>
-                <option value="3">3 סועדים</option>
-                <option value="4">4 סועדים</option>
-                <option value="5">5 סועדים</option>
-                <option value="6">6 סועדים</option>
-                <option value="7">7 סועדים</option>
-                <option value="8">8 סועדים</option>
-                <option value="9+">9+ (אירוע פרטי)</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="date">תאריך *</label>
-              <input type="date" id="date" name="date" required>
-            </div>
-            <div class="form-group">
-              <label for="time">שעה *</label>
-              <select id="time" name="time" required>
-                <option value="">בחר שעה</option>
-                <option value="12:00">12:00</option>
-                <option value="13:00">13:00</option>
-                <option value="14:00">14:00</option>
-                <option value="15:00">15:00</option>
-                <option value="16:00">16:00</option>
-                <option value="17:00">17:00</option>
-                <option value="18:00">18:00</option>
-                <option value="19:00">19:00</option>
-                <option value="20:00">20:00</option>
-                <option value="21:00">21:00</option>
-                <option value="22:00">22:00</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="notes">הערות מיוחדות (אלרגיות, אירוע, בקשות מיוחדות)</label>
-            <textarea id="notes" name="notes" placeholder="למשל: אלרגיה לאגוזים, חוגגים יום הולדת, מבקשים שולחן ליד החלון..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary form-submit">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
-            שלח בקשת הזמנה
+        <div class="control-group">
+          <button class="control-btn" id="miniFavBtn" aria-label="הוסף למועדפים" title="מועדפים">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </button>
-          <p class="form-note">* שדות חובה. שליחת הטופס מהווה בקשה בלבד — ההזמנה מאושרת רק לאחר קבלת אישור טלפוני או בהודעה חוזרת.</p>
-        </form>
+          <button class="control-btn" id="shareBtn" aria-label="שתף ערוץ" title="שתף">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51a5 5 0 0 1 7.41 0M8.59 17.49a5 5 0 0 1 0 7.07"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="player-controls" id="playerControls" hidden>
+        <div class="control-group">
+          <button class="control-btn" id="rewindBtn" aria-label="הרצה אחורה 10 שניות" title="אחורה 10ש">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12a11 11 0 0 1 22 0"/><path d="M11 12l-4-4"/><path d="M11 12l-4 4"/></svg>
+          </button>
+          <button class="control-btn" id="playPauseBtn" aria-label="הפעל/השהה" title="הפעל/השהה">
+            <svg id="playIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button class="control-btn" id="forwardBtn" aria-label="הרצה קדימה 10 שניות" title="קדימה 10ש">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12a11 11 0 0 1 22 0"/><path d="M13 12l4-4"/><path d="M13 12l4 4"/></svg>
+          </button>
+        </div>
+        <div class="control-group">
+          <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+          <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.1" value="0.8" aria-label="עוצמת קול">
+          <button class="control-btn" id="muteBtn" aria-label="השתק/בטל השתקה" title="השתק">
+            <svg id="volumeHighIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <svg id="volumeLowIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="volumeMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+        </div>
+        <button class="control-btn fullscreen-btn" id="fullscreenBtn" aria-label="מסך מלא" title="מסך מלא">
+          <svg id="fullscreenEnterIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          <svg id="fullscreenExitIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2-2v-3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Mini Player (Mobile) -->
+    <div class="mini-player" id="miniPlayer" role="region" aria-label="נגן מוקטן" hidden>
+      <div class="mini-player-content">
+        <div class="mini-player-info">
+          <div class="mini-player-avatar" id="miniPlayerAvatar"></div>
+          <div class="mini-player-text">
+            <div class="mini-player-name" id="miniPlayerName"></div>
+            <div class="mini-player-meta" id="miniPlayerMeta"></div>
+          </div>
+        </div>
+        <div class="mini-player-controls">
+          <button class="mini-player-btn" id="miniPlayPauseBtn" aria-label="הפעל/השהה">
+            <svg id="miniPlayIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <svg id="miniPauseIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button class="mini-player-btn" id="miniMuteBtn" aria-label="השתק/בטל השתקה">
+            <svg id="miniVolumeHighIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <svg id="miniVolumeMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <button class="mini-player-btn" id="miniCloseBtn" aria-label="סגור נגן מוקטן">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
       </div>
     </div>
-  </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="#" class="logo" aria-label="מסעדת אלמא - דף הבית">אלמ<span>ה</span></a>
-          <p>מסעדת אלמא מציעה חוויה קולינרית ים תיכונית אותנטית בלב תל אביב, עם תפריט עונתי, חומרי גלם מקומיים ואווירה חמה שמרגישה כמו בית.</p>
-          <div class="social-links" role="list" aria-label="רשתות חברתיות">
-            <a href="#" class="social-link" aria-label="אינסטגרם" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-            <a href="#" class="social-link" aria-label="פייסבוק" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-            <a href="#" class="social-link" aria-label="גוגל מפות" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
-            <a href="#" class="social-link" aria-label="טריפאדוויזור" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></a>
-          </div>
-        </div>
-        <nav class="footer-column" aria-label="ניווט מהיר">
-          <h4>ניווט מהיר</h4>
-          <ul class="footer-links">
-            <li><a href="#about">הסיפור שלנו</a></li>
-            <li><a href="#menu">התפריט</a></li>
-            <li><a href="#gallery">גלריה</a></li>
-            <li><a href="#testimonials">ביקורות</a></li>
-            <li><a href="#reservation">הזמנת שולחן</a></li>
-          </ul>
-        </nav>
-        <div class="footer-column">
-          <h4>שעות פתיחה</h4>
-          <ul class="footer-links">
-            <li><a href="#">א׳ - ה׳: 12:00 - 23:00</a></li>
-            <li><a href="#">ו׳: 12:00 - 16:00</a></li>
-            <li><a href="#">ש׳: 19:00 - 23:00</a></li>
-            <li><a href="#">מטבח נסגר שעה לפני הסגירה</a></li>
-          </ul>
-        </div>
-        <div class="footer-column">
-          <h4>צור קשר</h4>
-          <ul class="footer-links">
-            <li><a href="tel:03-555-0123">03-555-0123</a></li>
-            <li><a href="mailto:reservations@alma-tlv.co.il">reservations@alma-tlv.co.il</a></li>
-            <li><a href="#">דיזנגוף 123, תל אביב</a></li>
-            <li><a href="#">חניה בחניון דיזנגוף סנטר</a></li>
-          </ul>
-        </div>
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>מקורות מידע</h4>
+        <ul class="footer-links">
+          <li><a href="https://iptv-org.github.io/iptv/countries/il.m3u" target="_blank" rel="noopener">iptv-org ישראל (פלייליסט ראשי)</a></li>
+          <li><a href="https://github.com/Free-TV/IPTV/blob/master/lists/israel.md" target="_blank" rel="noopener">Free-TV ישראל (GitHub)</a></li>
+          <li><a href="https://autom3u.com" target="_blank" rel="noopener">AutoM3U - בדיקת סטטוס ערוצים</a></li>
+        </ul>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2024 מסעדת אלמא. כל הזכויות שמורות.</p>
-        <nav class="footer-bottom-links" aria-label="קישורים משפטיים">
-          <a href="#">תקנון האתר</a>
-          <a href="#">מדיניות פרטיות</a>
-          <a href="#">הצהרת נגישות</a>
-        </nav>
+      <div class="footer-col">
+        <h4>ערוצים רשמיים</h4>
+        <ul class="footer-links">
+          <li><a href="https://www.kan.org.il/live/" target="_blank" rel="noopener">כאן 11 - שידור חי רשמי</a></li>
+          <li><a href="https://13tv.co.il/live/" target="_blank" rel="noopener">רשת 13 - שידור חי רשמי</a></li>
+          <li><a href="https://www.now14.co.il/live" target="_blank" rel="noopener">ערוץ 14 - שידור חי רשמי</a></li>
+          <li><a href="https://www.youtube.com/@israel9tv/live" target="_blank" rel="noopener">ערוץ 9 - יוטיוב רשמי</a></li>
+          <li><a href="https://main.knesset.gov.il/Activity/Pages/LiveStream.aspx" target="_blank" rel="noopener">ערוץ הכנסת - שידור חי רשמי</a></li>
+        </ul>
       </div>
+      <div class="footer-col">
+        <h4>מגבלות ידועות</h4>
+        <ul class="footer-links">
+          <li>קשת 12 - אין מקור HLS ציבורי יציב</li>
+          <li>ערוץ הספורט 5 / ONE - DRM / מנוי בלבד</li>
+          <li>ערוצי HTTP נחסמים באתרי HTTPS (Mixed Content)</li>
+          <li>CORS חוסם זרמים חוצי-מקור ללא פרוקסי</li>
+          <li>Geo-blocking: רשת 13 דורשת IP ישראלי</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>טכנולוגיות</h4>
+        <ul class="footer-links">
+          <li>hls.js - נגן HLS בדפדפן</li>
+          <li>localStorage - שמירת מועדפים ומצב</li>
+          <li>Cloudflare Worker מומלץ כפרוקסי</li>
+          <li>תמיכה ב-RTL ובעברית מלאה</li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      דף זה מרכז קישורים זמינים לציבור ממקורות פתוחים (iptv-org, Free-TV, AutoM3U).<br>
+      אין אנו מאחסנים או משדרים תוכן בעצמנו. כל הזכויות שמורות לבעלי התוכן המקוריים.<br>
+      לשימוש אישי בלבד. נא לכבד זכויות יוצרים ותנאי שימוש של כל ערוץ.
     </div>
   </footer>
 
   <script>
-    // Header scroll effect
-    const header = document.querySelector('.site-header');
-    let lastScroll = 0;
-    window.addEventListener('scroll', () => {
-      const currentScroll = window.pageYOffset;
-      if (currentScroll > 20) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-      lastScroll = currentScroll;
-    }, { passive: true });
+    // ===== CHANNEL DATA =====
+    const channels = [
+      // TV Channels
+      { id: 'kan11', name: 'כאן 11', category: 'tv', type: 'hls', url: 'https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/kan11/live.livx/playlist.m3u8', altUrl: 'https://n-160-3.cdn.avcom-bezeq.tv/webcache/redge-il/livehls/oil/kancdn-live/live/kan11/live.livx/playlist.m3u8', status: 'live', officialUrl: 'https://www.kan.org.il/live/' },
+      { id: 'reshet13', name: 'ערוץ 13 (רשת)', category: 'tv', type: 'hls', url: 'https://d2xg1g9o5vns8m.cloudfront.net/out/v1/0855d703f7d5436fae6a9c7ce8ca5075/index.m3u8', status: 'live', officialUrl: 'https://13tv.co.il/live/', geoBlock: true },
+      { id: 'channel14', name: 'ערוץ 14 (עכשיו 14)', category: 'tv', type: 'hls', url: 'https://r.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8', altUrl: 'https://channel14-live-consume.immergo.tv/output/master.m3u8', status: 'live', officialUrl: 'https://www.now14.co.il/live' },
+      { id: 'channel9', name: 'ערוץ 9', category: 'tv', type: 'iframe', url: 'https://www.youtube.com/embed/live_stream?channel=UC_x5XG1OV2P6uZZ5FSM9Ttw', status: 'iframe', officialUrl: 'https://www.youtube.com/@israel9tv/live' },
+      { id: 'makan33', name: 'מכאן 33', category: 'tv', type: 'hls', url: 'https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/makan/live.livx/playlist.m3u8', status: 'live', officialUrl: 'https://www.kan.org.il/live/radio/makan33/' },
+      { id: 'chinuchit', name: 'כאן חינוכית', category: 'tv', type: 'hls', url: 'http://stream.mcquack.net/378/index.m3u8', status: 'http', officialUrl: 'https://www.kan.org.il/live/tv/educational/' },
+      { id: 'knesset', name: 'ערוץ הכנסת', category: 'tv', type: 'hls', url: 'http://stream.mcquack.net/48/index.m3u8', altUrl: 'http://w3.013.gostreaming.tv:1935/Knesset/myStream/playlist.m3u8', status: 'http', officialUrl: 'https://main.knesset.gov.il/Activity/Pages/LiveStream.aspx' },
+      { id: 'sport5', name: 'ערוץ הספורט 5', category: 'tv', type: 'hls', url: 'http://stream.mcquack.net/212/index.m3u8', altUrl: 'http://str2.iptvhd.ru:8080/5sport/index.m3u8', status: 'http', officialUrl: 'https://sport5.co.il' },
+      { id: 'sport5stars', name: '5Sport Stars', category: 'tv', type: 'hls', url: 'http://1f93dd99.cbilant.com/iptv/FM2YENVSTBPDB8TVMWRDHWGP/12232/index.m3u8', status: 'http', officialUrl: 'https://sport5.co.il' },
+      { id: 'hala', name: 'Hala TV', category: 'tv', type: 'hls', url: 'https://stream.panet.com/edge/halaTV/playlist.m3u8', status: 'live', officialUrl: 'https://www.hala.tv' },
+      { id: 'hidabroot', name: 'הידברות', category: 'tv', type: 'hls', url: 'https://cdn.cybercdn.live/HidabrootIL/Live97/playlist.m3u8', status: 'live', officialUrl: 'https://www.hidabroot.org' },
+      { id: 'shopping', name: 'ערוץ הקניות', category: 'tv', type: 'hls', url: 'https://shoppingil-rewriter.vidnt.com/index.m3u8', status: 'live', officialUrl: 'https://shoppingil.co.il' },
+      // Unavailable TV (shown with unavailable status)
+      { id: 'keshet12', name: 'קשת 12', category: 'tv', type: 'unavailable', status: 'unavailable', officialUrl: 'https://www.mako.co.il/tv-live', note: 'אין מקור HLS ציבורי יציב. דורש Referer/UA ספציפיים.' },
+      { id: 'one', name: 'ONE (ערוץ הספורט)', category: 'tv', type: 'unavailable', status: 'unavailable', officialUrl: 'https://www.one.co.il', note: 'DRM (Videoguard), מנוי ב-yes/HOT בלבד.' },
+      { id: 'kanbox', name: 'כאן BOX', category: 'tv', type: 'unavailable', status: 'unavailable', officialUrl: 'https://www.kan.org.il/box/', note: 'אפליקציית VOD, לא ערוץ לינארי.' },
+      // Radio Channels
+      { id: 'galgalatz', name: 'גלגלצ', category: 'radio', type: 'audio', url: 'https://glzwizzlv.bynetcdn.com/glglz_mp3', status: 'live', officialUrl: 'https://www.kan.org.il/live/radio/galgalatz/' },
+      { id: 'glz', name: 'גלי צה"ל', category: 'radio', type: 'audio', url: 'https://glzwizzlv.bynetcdn.com/glz_mp3', status: 'live', officialUrl: 'https://www.galatz.co.il' },
+      { id: 'kan88', name: 'כאן 88', category: 'radio', type: 'audio', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_88.mp3', status: 'live', officialUrl: 'https://www.kan.org.il/live/radio/kan88/' },
+      { id: 'kanbet', name: 'כאן ב\'', category: 'radio', type: 'audio', url: 'https://25583.live.streamtheworld.com/KAN_BET.mp3', status: 'live', officialUrl: 'https://www.kan.org.il/live/radio/kan-bet/' },
+      { id: 'kangimel', name: 'כאן גימל', category: 'radio', type: 'audio', url: 'https://27873.live.streamtheworld.com/KAN_GIMEL.mp3', status: 'live', officialUrl: 'https://www.kan.org.il/live/radio/kan-gimel/' },
+      { id: 'radio103', name: '103FM', category: 'radio', type: 'audio', url: 'https://cdn.cybercdn.live/103FM/Live/icecast.audio', status: 'live', officialUrl: 'https://103fm.maariv.co.il' },
+      { id: 'radius100', name: 'רדיוס 100FM', category: 'radio', type: 'audio', url: 'https://gb25.streamgates.net/radios-audio/100fm/icecast.audio', status: 'live', officialUrl: 'https://100fm.co.il' },
+      { id: 'eco99', name: 'Eco99FM', category: 'radio', type: 'audio', url: 'http://eco01.mediacast.co.il/ecolive/99fm/icecast.audio', status: 'http', officialUrl: 'https://eco99fm.co.il' },
+    ];
 
-    // Mobile menu toggle
-    const menuToggle = document.querySelector('.menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const mobileOverlay = document.querySelector('.mobile-overlay');
+    // ===== STATE =====
+    let currentChannel = null;
+    let hls = null;
+    let currentFilter = 'all';
+    let favorites = JSON.parse(localStorage.getItem('liveTV_favorites') || '[]');
+    let lastVolume = parseFloat(localStorage.getItem('liveTV_volume') || '0.8');
+    let lastChannelId = localStorage.getItem('liveTV_lastChannel');
+    let isDark = localStorage.getItem('liveTV_dark') !== 'false';
+    let isMobile = window.innerWidth <= 768;
 
-    function toggleMenu() {
-      const isOpen = mobileMenu.classList.toggle('open');
-      mobileOverlay.classList.toggle('open');
-      menuToggle.classList.toggle('active');
-      menuToggle.setAttribute('aria-expanded', isOpen);
-      menuToggle.setAttribute('aria-label', isOpen ? 'סגור תפריט' : 'פתח תפריט');
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+    // ===== DOM ELEMENTS =====
+    const channelList = document.getElementById('channelList');
+    const channelCount = document.getElementById('channelCount');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const tabs = document.querySelectorAll('.tab');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const iframePlayer = document.getElementById('iframePlayer');
+    const playerPlaceholder = document.getElementById('playerPlaceholder');
+    const playerError = document.getElementById('playerError');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const nowPlaying = document.getElementById('nowPlaying');
+    const nowPlayingAvatar = document.getElementById('nowPlayingAvatar');
+    const nowPlayingName = document.getElementById('nowPlayingName');
+    const nowPlayingCategory = document.getElementById('nowPlayingCategory');
+    const nowPlayingStatus = document.getElementById('nowPlayingStatus');
+    const liveIndicator = document.getElementById('liveIndicator');
+    const playerControls = document.getElementById('playerControls');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const rewindBtn = document.getElementById('rewindBtn');
+    const forwardBtn = document.getElementById('forwardBtn');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const muteBtn = document.getElementById('muteBtn');
+    const volumeHighIcon = document.getElementById('volumeHighIcon');
+    const volumeLowIcon = document.getElementById('volumeLowIcon');
+    const volumeMuteIcon = document.getElementById('volumeMuteIcon');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const fullscreenEnterIcon = document.getElementById('fullscreenEnterIcon');
+    const fullscreenExitIcon = document.getElementById('fullscreenExitIcon');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const miniFavBtn = document.getElementById('miniFavBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const errorTitle = document.getElementById('errorTitle');
+    const errorMessage = document.getElementById('errorMessage');
+    const officialLink = document.getElementById('officialLink');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIconSun = document.getElementById('themeIconSun');
+    const themeIconMoon = document.getElementById('themeIconMoon');
+    const miniPlayer = document.getElementById('miniPlayer');
+    const miniPlayerAvatar = document.getElementById('miniPlayerAvatar');
+    const miniPlayerName = document.getElementById('miniPlayerName');
+    const miniPlayerMeta = document.getElementById('miniPlayerMeta');
+    const miniPlayPauseBtn = document.getElementById('miniPlayPauseBtn');
+    const miniPlayIcon = document.getElementById('miniPlayIcon');
+    const miniPauseIcon = document.getElementById('miniPauseIcon');
+    const miniMuteBtn = document.getElementById('miniMuteBtn');
+    const miniVolumeHighIcon = document.getElementById('miniVolumeHighIcon');
+    const miniVolumeMuteIcon = document.getElementById('miniVolumeMuteIcon');
+    const miniCloseBtn = document.getElementById('miniCloseBtn');
+    const heroCta = document.getElementById('heroCta');
+    const heroCtaFav = document.getElementById('heroCtaFav');
+
+    // ===== ICON HELPERS =====
+    const icons = {
+      tv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+      radio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/></svg>',
+      live: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>',
+      unavailable: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15.9 9.9l-6.6 6.6M9.3 9.3l6.6 6.6"/></svg>',
+      heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+      heartFilled: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+      share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51a5 5 0 0 1 7.41 0M8.59 17.49a5 5 0 0 1 0 7.07"/></svg>',
+      external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+    };
+
+    // ===== INIT =====
+    function init() {
+      applyTheme();
+      renderChannels();
+      setupEventListeners();
+      restoreLastChannel();
+      updateMiniPlayerVisibility();
     }
 
-    menuToggle.addEventListener('click', toggleMenu);
-    mobileOverlay.addEventListener('click', toggleMenu);
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', isDark);
+      themeIconSun.style.display = isDark ? 'block' : 'none';
+      themeIconMoon.style.display = isDark ? 'none' : 'block';
+    }
 
-    // Close mobile menu on link click
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        if (mobileMenu.classList.contains('open')) toggleMenu();
+    function setupEventListeners() {
+      // Theme toggle
+      themeToggle.addEventListener('click', () => {
+        isDark = !isDark;
+        localStorage.setItem('liveTV_dark', isDark);
+        applyTheme();
       });
-    });
 
-    // Menu tabs
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+      // Search
+      searchInput.addEventListener('input', debounce(renderChannels, 150));
 
-    tabButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('aria-controls');
-        tabButtons.forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
+      // Tabs
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          currentFilter = tab.dataset.filter;
+          renderChannels();
         });
-        tabPanels.forEach(p => p.hidden = true);
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        document.getElementById(target).hidden = false;
       });
-    });
 
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        const target = document.querySelector(targetId);
-        if (target) {
-          e.preventDefault();
-          const headerHeight = header.offsetHeight;
-          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
-          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      // Hero CTAs
+      heroCta.addEventListener('click', () => {
+        const firstAvailable = channels.find(c => c.type !== 'unavailable');
+        if (firstAvailable) selectChannel(firstAvailable.id);
+      });
+      heroCtaFav.addEventListener('click', () => {
+        tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        const favTab = document.querySelector('.tab[data-filter="favorites"]');
+        favTab.classList.add('active');
+        favTab.setAttribute('aria-selected', 'true');
+        currentFilter = 'favorites';
+        renderChannels();
+      });
+
+      // Player controls
+      playPauseBtn.addEventListener('click', togglePlayPause);
+      rewindBtn.addEventListener('click', () => seekRelative(-10));
+      forwardBtn.addEventListener('click', () => seekRelative(10));
+      volumeSlider.addEventListener('input', handleVolumeChange);
+      muteBtn.addEventListener('click', toggleMute);
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
+      miniFavBtn.addEventListener('click', toggleCurrentFavorite);
+      shareBtn.addEventListener('click', shareCurrentChannel);
+
+      // Mini player
+      miniPlayPauseBtn.addEventListener('click', togglePlayPause);
+      miniMuteBtn.addEventListener('click', toggleMute);
+      miniCloseBtn.addEventListener('click', closeMiniPlayer);
+
+      // Video events
+      videoPlayer.addEventListener('play', onVideoPlay);
+      videoPlayer.addEventListener('pause', onVideoPause);
+      videoPlayer.addEventListener('timeupdate', updateTimeDisplay);
+      videoPlayer.addEventListener('loadedmetadata', updateTimeDisplay);
+      videoPlayer.addEventListener('error', onVideoError);
+      videoPlayer.addEventListener('waiting', () => loadingOverlay.hidden = false);
+      videoPlayer.addEventListener('playing', () => loadingOverlay.hidden = true);
+
+      // Window resize
+      window.addEventListener('resize', () => {
+        const wasMobile = isMobile;
+        isMobile = window.innerWidth <= 768;
+        if (wasMobile !== isMobile) updateMiniPlayerVisibility();
+      });
+    }
+
+    // ===== RENDER CHANNELS =====
+    function renderChannels() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = channels.filter(ch => {
+        const matchesFilter = currentFilter === 'all' || ch.category === currentFilter || (currentFilter === 'favorites' && favorites.includes(ch.id));
+        const matchesSearch = !query || ch.name.toLowerCase().includes(query) || (ch.note && ch.note.toLowerCase().includes(query));
+        return matchesFilter && matchesSearch;
+      });
+
+      channelCount.textContent = filtered.length;
+      emptyState.hidden = filtered.length > 0;
+
+      channelList.innerHTML = filtered.map((ch, index) => {
+        const isFav = favorites.includes(ch.id);
+        const isActive = currentChannel?.id === ch.id;
+        const isPlaying = isActive && !videoPlayer.paused && !videoPlayer.ended;
+        const statusClass = ch.status === 'live' ? 'live' : ch.status === 'http' ? 'http' : ch.status === 'iframe' ? 'iframe' : 'unavailable';
+        const statusText = ch.status === 'live' ? 'חי' : ch.status === 'http' ? 'HTTP' : ch.status === 'iframe' ? 'YouTube' : 'לא זמין';
+        const categoryText = ch.category === 'tv' ? 'טלוויזיה' : 'רדיו';
+
+        return `
+          <li class="channel-item ${isActive ? 'active' : ''} ${isPlaying ? 'playing' : ''}" 
+              data-id="${ch.id}" 
+              role="option" 
+              aria-selected="${isActive}"
+              tabindex="0">
+            <div class="channel-avatar" aria-hidden="true">
+              ${icons[ch.category]}
+            </div>
+            <div class="channel-info">
+              <div class="channel-name">${escapeHtml(ch.name)}</div>
+              <div class="channel-meta">
+                <span class="status-badge ${statusClass}">${statusText}</span>
+                <span class="category-tag">${categoryText}</span>
+              </div>
+            </div>
+            <button class="channel-fav ${isFav ? 'active' : ''}" 
+                    data-id="${ch.id}" 
+                    aria-label="${isFav ? 'הסר ממועדפים' : 'הוסף למועדפים'}"
+                    aria-pressed="${isFav}"
+                    tabindex="-1">
+              ${isFav ? icons.heartFilled : icons.heart}
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      // Add click listeners
+      channelList.querySelectorAll('.channel-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          if (e.target.closest('.channel-fav')) return;
+          const id = item.dataset.id;
+          selectChannel(id);
+        });
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const id = item.dataset.id;
+            selectChannel(id);
+          }
+        });
+      });
+
+      channelList.querySelectorAll('.channel-fav').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.id;
+          toggleFavorite(id);
+        });
+      });
+    }
+
+    // ===== CHANNEL SELECTION =====
+    function selectChannel(id) {
+      const channel = channels.find(c => c.id === id);
+      if (!channel) return;
+
+      // Update UI
+      document.querySelectorAll('.channel-item').forEach(item => {
+        item.classList.remove('active', 'playing');
+        item.setAttribute('aria-selected', 'false');
+      });
+      const activeItem = document.querySelector(`.channel-item[data-id="${id}"]`);
+      if (activeItem) {
+        activeItem.classList.add('active');
+        activeItem.setAttribute('aria-selected', 'true');
+      }
+
+      // Stop current playback
+      stopPlayback();
+
+      // Handle unavailable
+      if (channel.type === 'unavailable') {
+        showError(channel.note || 'ערוץ זה אינו זמין לצפייה בדפדפן', channel.officialUrl);
+        currentChannel = channel;
+        updateNowPlaying(channel);
+        return;
+      }
+
+      // Show loading
+      loadingOverlay.hidden = false;
+      playerError.hidden = true;
+      playerPlaceholder.hidden = true;
+
+      currentChannel = channel;
+      lastChannelId = id;
+      localStorage.setItem('liveTV_lastChannel', id);
+
+      // Play based on type
+      if (channel.type === 'hls') {
+        playHLS(channel);
+      } else if (channel.type === 'audio') {
+        playAudio(channel);
+      } else if (channel.type === 'iframe') {
+        playIframe(channel);
+      }
+
+      updateNowPlaying(channel);
+      updateMiniPlayer(channel);
+      if (isMobile) openMiniPlayer();
+    }
+
+    function playHLS(channel) {
+      videoPlayer.hidden = false;
+      iframePlayer.hidden = true;
+
+      // Try primary URL, fallback to altUrl on error
+      const tryUrl = (url, isFallback = false) => {
+        if (window.Hls && Hls.isSupported()) {
+          if (hls) hls.destroy();
+          hls = new Hls({
+            manifestLoadingTimeOut: 10000,
+            manifestLoadingMaxRetry: 2,
+            enableWorker: true,
+            lowLatencyMode: true
+          });
+          hls.loadSource(url);
+          hls.attachMedia(videoPlayer);
+          hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            videoPlayer.volume = lastVolume;
+            videoPlayer.play().catch(() => {});
+          });
+          hls.on(Hls.Events.ERROR, (event, data) => {
+            if (data.fatal) {
+              if (!isFallback && channel.altUrl) {
+                console.warn('HLS primary failed, trying fallback:', channel.altUrl);
+                tryUrl(channel.altUrl, true);
+              } else {
+                hls.destroy();
+                showError('השידור נכשל או נחסם (CORS/Mixed Content). נסה פרוקסי או פתח באתר הרשמי.', channel.officialUrl);
+              }
+            }
+          });
+        } else if (videoPlayer.canPlayType('application/vnd.apple.mpegurl')) {
+          videoPlayer.src = url;
+          videoPlayer.volume = lastVolume;
+          videoPlayer.play().catch(() => {});
+          videoPlayer.onerror = () => {
+            if (!isFallback && channel.altUrl) tryUrl(channel.altUrl, true);
+            else showError('השידור נכשל. נסה פרוקסי או פתח באתר הרשמי.', channel.officialUrl);
+          };
+        } else {
+          showError('הדפדפן לא תומך ב-HLS.', channel.officialUrl);
         }
-      });
+      };
+
+      tryUrl(channel.url);
+    }
+
+    function playAudio(channel) {
+      videoPlayer.hidden = false;
+      iframePlayer.hidden = true;
+      videoPlayer.src = channel.url;
+      videoPlayer.volume = lastVolume;
+      videoPlayer.play().catch(() => {});
+      videoPlayer.onerror = () => showError('השידור נכשל.', channel.officialUrl);
+    }
+
+    function playIframe(channel) {
+      videoPlayer.hidden = true;
+      iframePlayer.hidden = false;
+      iframePlayer.src = channel.url;
+      playerPlaceholder.hidden = true;
+      loadingOverlay.hidden = true;
+    }
+
+    function stopPlayback() {
+      if (hls) {
+        hls.destroy();
+        hls = null;
+      }
+      videoPlayer.pause();
+      videoPlayer.src = '';
+      videoPlayer.hidden = true;
+      iframePlayer.src = '';
+      iframePlayer.hidden = true;
+      loadingOverlay.hidden = true;
+      playerError.hidden = true;
+      playerPlaceholder.hidden = false;
+    }
+
+    function showError(message, officialUrl) {
+      loadingOverlay.hidden = true;
+      playerError.hidden = false;
+      errorMessage.textContent = message;
+      officialLink.href = officialUrl || '#';
+      officialLink.style.display = officialUrl ? 'inline-flex' : 'none';
+    }
+
+    // ===== PLAYER CONTROLS =====
+    function togglePlayPause() {
+      if (videoPlayer.paused || videoPlayer.ended) {
+        videoPlayer.play().catch(() => {});
+      } else {
+        videoPlayer.pause();
+      }
+    }
+
+    function onVideoPlay() {
+      updatePlayPauseIcons(true);
+      const activeItem = document.querySelector('.channel-item.active');
+      if (activeItem) activeItem.classList.add('playing');
+      liveIndicator.style.display = 'inline-flex';
+    }
+
+    function onVideoPause() {
+      updatePlayPauseIcons(false);
+      document.querySelectorAll('.channel-item').forEach(item => item.classList.remove('playing'));
+      liveIndicator.style.display = 'none';
+    }
+
+    function updatePlayPauseIcons(playing) {
+      playIcon.style.display = playing ? 'none' : 'block';
+      pauseIcon.style.display = playing ? 'block' : 'none';
+      miniPlayIcon.style.display = playing ? 'none' : 'block';
+      miniPauseIcon.style.display = playing ? 'block' : 'none';
+    }
+
+    function seekRelative(seconds) {
+      if (!isNaN(videoPlayer.duration)) {
+        videoPlayer.currentTime = Math.max(0, Math.min(videoPlayer.duration, videoPlayer.currentTime + seconds));
+      }
+    }
+
+    function handleVolumeChange() {
+      const vol = parseFloat(volumeSlider.value);
+      videoPlayer.volume = vol;
+      videoPlayer.muted = vol === 0;
+      lastVolume = vol;
+      localStorage.setItem('liveTV_volume', vol);
+      updateVolumeIcons(vol);
+    }
+
+    function toggleMute() {
+      if (videoPlayer.muted || videoPlayer.volume === 0) {
+        videoPlayer.muted = false;
+        videoPlayer.volume = lastVolume || 0.8;
+        volumeSlider.value = videoPlayer.volume;
+      } else {
+        videoPlayer.muted = true;
+        videoPlayer.volume = 0;
+        volumeSlider.value = 0;
+      }
+      updateVolumeIcons(videoPlayer.volume);
+    }
+
+    function updateVolumeIcons(vol) {
+      const muted = videoPlayer.muted || vol === 0;
+      volumeHighIcon.style.display = (!muted && vol > 0.5) ? 'block' : 'none';
+      volumeLowIcon.style.display = (!muted && vol > 0 && vol <= 0.5) ? 'block' : 'none';
+      volumeMuteIcon.style.display = muted ? 'block' : 'none';
+      miniVolumeHighIcon.style.display = (!muted && vol > 0) ? 'block' : 'none';
+      miniVolumeMuteIcon.style.display = muted ? 'block' : 'none';
+    }
+
+    function toggleFullscreen() {
+      const wrapper = document.getElementById('playerWrapper');
+      if (!document.fullscreenElement) {
+        wrapper.requestFullscreen().catch(() => {});
+        fullscreenEnterIcon.style.display = 'none';
+        fullscreenExitIcon.style.display = 'block';
+      } else {
+        document.exitFullscreen();
+        fullscreenEnterIcon.style.display = 'block';
+        fullscreenExitIcon.style.display = 'none';
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        fullscreenEnterIcon.style.display = 'block';
+        fullscreenExitIcon.style.display = 'none';
+      }
     });
 
-    // Form submission handling
-    const reservationForm = document.querySelector('.reservation-form');
-    reservationForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const submitBtn = this.querySelector('button[type="submit"]');
-      const originalText = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;animation:spin 1s linear infinite"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-opacity="1" stroke-linecap="round"/></svg> שולח...';
-      submitBtn.disabled = true;
+    function updateTimeDisplay() {
+      const current = formatTime(videoPlayer.currentTime);
+      const total = isNaN(videoPlayer.duration) ? '0:00' : formatTime(videoPlayer.duration);
+      timeDisplay.textContent = `${current} / ${total}`;
+    }
 
-      // Simulate submission
-      setTimeout(() => {
-        submitBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><polyline points="20 6 9 17 4 12"/></svg> הבקשה נשלחה! נחזור אליך בקרוב';
-        submitBtn.style.background = '#2d7d32';
-        submitBtn.style.borderColor = '#2d7d32';
-        this.reset();
-        setTimeout(() => {
-          submitBtn.innerHTML = originalText;
-          submitBtn.style.background = '';
-          submitBtn.style.borderColor = '';
-          submitBtn.disabled = false;
-        }, 5000);
-      }, 1500);
-    });
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
 
-    // Add spin animation for loading
-    const style = document.createElement('style');
-    style.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
-    document.head.appendChild(style);
+    function onVideoError() {
+      if (currentChannel && currentChannel.altUrl && !currentChannel._triedFallback) {
+        currentChannel._triedFallback = true;
+        playHLS(currentChannel);
+      } else {
+        showError('אירעה שגיאה בטעינת השידור.', currentChannel?.officialUrl);
+      }
+    }
 
-    // Set min date for reservation to today
-    const dateInput = document.getElementById('date');
-    const today = new Date().toISOString().split('T')[0];
-    dateInput.setAttribute('min', today);
+    // ===== NOW PLAYING / MINI PLAYER =====
+    function updateNowPlaying(channel) {
+      nowPlaying.hidden = false;
+      nowPlayingAvatar.innerHTML = icons[channel.category];
+      nowPlayingName.textContent = channel.name;
+      nowPlayingCategory.textContent = channel.category === 'tv' ? 'טלוויזיה' : 'רדיו';
+      nowPlayingStatus.innerHTML = getStatusBadge(channel);
+      miniFavBtn.classList.toggle('active', favorites.includes(channel.id));
+      miniFavBtn.innerHTML = favorites.includes(channel.id) ? icons.heartFilled : icons.heart;
+    }
 
-    // Intersection Observer for scroll animations (optional enhancement)
-    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
+    function getStatusBadge(channel) {
+      const statusClass = channel.status === 'live' ? 'live' : channel.status === 'http' ? 'http' : channel.status === 'iframe' ? 'iframe' : 'unavailable';
+      const statusText = channel.status === 'live' ? 'חי' : channel.status === 'http' ? 'HTTP' : channel.status === 'iframe' ? 'YouTube' : 'לא זמין';
+      return `<span class="status-badge ${statusClass}">${statusText}</span>`;
+    }
+
+    function updateMiniPlayer(channel) {
+      miniPlayerAvatar.innerHTML = icons[channel.category];
+      miniPlayerName.textContent = channel.name;
+      miniPlayerMeta.textContent = channel.category === 'tv' ? 'טלוויזיה • חי' : 'רדיו • חי';
+    }
+
+    function openMiniPlayer() {
+      miniPlayer.hidden = false;
+      requestAnimationFrame(() => miniPlayer.classList.add('open'));
+    }
+
+    function closeMiniPlayer() {
+      miniPlayer.classList.remove('open');
+      setTimeout(() => { miniPlayer.hidden = true; }, 300);
+    }
+
+    function updateMiniPlayerVisibility() {
+      if (isMobile && currentChannel && !videoPlayer.paused) {
+        openMiniPlayer();
+      } else {
+        closeMiniPlayer();
+      }
+    }
+
+    // ===== FAVORITES =====
+    function toggleFavorite(id) {
+      const index = favorites.indexOf(id);
+      if (index >= 0) {
+        favorites.splice(index, 1);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem('liveTV_favorites', JSON.stringify(favorites));
+      renderChannels();
+      if (currentChannel?.id === id) {
+        miniFavBtn.classList.toggle('active', favorites.includes(id));
+        miniFavBtn.innerHTML = favorites.includes(id) ? icons.heartFilled : icons.heart;
+      }
+    }
+
+    function toggleCurrentFavorite() {
+      if (currentChannel) toggleFavorite(currentChannel.id);
+    }
+
+    // ===== SHARE =====
+    function shareCurrentChannel() {
+      if (!currentChannel) return;
+      const url = window.location.href.split('?')[0] + '?channel=' + currentChannel.id;
+      const text = `צופה עכשיו ב-${currentChannel.name} בשידור חי`;
+      if (navigator.share) {
+        navigator.share({ title: text, text, url }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('הקישור הועתק ללוח');
+        }).catch(() => {
+          showToast('לא ניתן להעתיק');
+        });
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => { toast.style.animation = 'fadeIn 0.3s ease reverse'; setTimeout(() => toast.remove(), 300); }, 2000);
+    }
+
+    // ===== RESTORE LAST CHANNEL =====
+    function restoreLastChannel() {
+      if (lastChannelId) {
+        const channel = channels.find(c => c.id === lastChannelId);
+        if (channel && channel.type !== 'unavailable') {
+          setTimeout(() => selectChannel(lastChannelId), 500);
         }
-      });
-    }, observerOptions);
+      }
+    }
 
-    document.querySelectorAll('.section-header, .menu-card, .testimonial-card, .gallery-item, .about-image, .about-text, .reservation-info, .reservation-form').forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-      observer.observe(el);
+    // ===== URL PARAMETER =====
+    function checkUrlParam() {
+      const params = new URLSearchParams(window.location.search);
+      const channelId = params.get('channel');
+      if (channelId) {
+        const channel = channels.find(c => c.id === channelId);
+        if (channel) {
+          setTimeout(() => selectChannel(channelId), 500);
+        }
+      }
+    }
+
+    // ===== UTILITIES =====
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function debounce(fn, delay) {
+      let timeoutId;
+      return (...args) => {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => fn.apply(this, args), delay);
+      };
+    }
+
+    // ===== LOAD HLS.JS =====
+    function loadHlsJs() {
+      if (window.Hls) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js';
+        script.onload = resolve;
+        script.onerror = () => {
+          console.warn('hls.js failed to load, using native HLS if available');
+          resolve(); // Don't reject, allow native fallback
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    // ===== START =====
+    loadHlsJs().then(() => {
+      init();
+      checkUrlParam();
+    }).catch(() => {
+      console.error('Failed to load hls.js');
+      init();
+      checkUrlParam();
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === ' ') { e.preventDefault(); togglePlayPause(); }
+      else if (e.key === 'ArrowLeft') seekRelative(-10);
+      else if (e.key === 'ArrowRight') seekRelative(10);
+      else if (e.key === 'ArrowUp') { e.preventDefault(); volumeSlider.value = Math.min(1, parseFloat(volumeSlider.value) + 0.1); handleVolumeChange(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); volumeSlider.value = Math.max(0, parseFloat(volumeSlider.value) - 0.1); handleVolumeChange(); }
+      else if (e.key === 'm') toggleMute();
+      else if (e.key === 'f') toggleFullscreen();
     });
   </script>
 </body>
